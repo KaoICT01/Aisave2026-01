@@ -1,256 +1,258 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="midnight-aurora" data-seasonal="none">
+<html lang="th">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="theme-color" content="#0a0f12">
-  <title>Automatic Savings Millionaire</title>
+  <title>AUTOMATIC SAVINGS MILLIONAIRE</title>
+  <meta name="theme-color" content="#070d12">
   <style>
     /* =====================================================================
-       1. DESIGN TOKENS & 6 MAIN THEMES + STATIC SEASONAL MODES
-       STRICT RULE: NO ANIMATIONS, NO TRANSITIONS, NO MOVING ELEMENTS
-       ===================================================================== */
-    :root {
-      --bg-primary: #070b0e;
-      --bg-surface: #0f161b;
-      --bg-elevated: #151f26;
-      --border-color: #22323d;
-      --text-primary: #f0f6f8;
-      --text-secondary: #9ab0bc;
-      --text-muted: #647c8a;
-      --accent: #10b981;
-      --accent-hover: #059669;
-      --accent-soft: rgba(16, 185, 129, 0.14);
-      --danger: #ef4444;
-      --danger-soft: rgba(239, 68, 68, 0.14);
-      --warning: #f59e0b;
-      --warning-soft: rgba(245, 158, 11, 0.14);
-      --info: #38bdf8;
-      --info-soft: rgba(56, 189, 248, 0.14);
-      --radius-sm: 8px;
-      --radius-md: 12px;
-      --radius-lg: 16px;
-      --shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
-      --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    }
-
-    /* Theme 1: Midnight Aurora (Default) */
-    [data-theme="midnight-aurora"] {
-      --bg-primary: #060a0d;
-      --bg-surface: #0d1519;
-      --bg-elevated: #131e24;
-      --border-color: #1f333a;
-      --text-primary: #ecf7f4;
-      --text-secondary: #8fb3ad;
-      --text-muted: #587a74;
-      --accent: #10b981;
-      --accent-hover: #059669;
-      --accent-soft: rgba(16, 185, 129, 0.16);
-    }
-
-    /* Theme 2: Pure Silver */
-    [data-theme="pure-silver"] {
-      --bg-primary: #f1f5f9;
-      --bg-surface: #ffffff;
-      --bg-elevated: #f8fafc;
-      --border-color: #cbd5e1;
-      --text-primary: #0f172a;
-      --text-secondary: #475569;
-      --text-muted: #64748b;
-      --accent: #334155;
-      --accent-hover: #1e293b;
-      --accent-soft: rgba(51, 65, 85, 0.10);
-      --shadow: 0 2px 12px rgba(15, 23, 42, 0.08);
-    }
-
-    /* Theme 3: Electric Blue */
-    [data-theme="electric-blue"] {
-      --bg-primary: #040b18;
-      --bg-surface: #0a162c;
-      --bg-elevated: #10203d;
-      --border-color: #1e3a6b;
-      --text-primary: #eff6ff;
-      --text-secondary: #93c5fd;
-      --text-muted: #60a5fa;
-      --accent: #2563eb;
-      --accent-hover: #1d4ed8;
-      --accent-soft: rgba(37, 99, 235, 0.20);
-    }
-
-    /* Theme 4: Royal Violet */
-    [data-theme="royal-violet"] {
-      --bg-primary: #0b0614;
-      --bg-surface: #150d26;
-      --bg-elevated: #1f1438;
-      --border-color: #3b2667;
-      --text-primary: #f5f3ff;
-      --text-secondary: #c4b5fd;
-      --text-muted: #8b5cf6;
-      --accent: #7c3aed;
-      --accent-hover: #6d28d9;
-      --accent-soft: rgba(124, 58, 237, 0.20);
-    }
-
-    /* Theme 5: Luxury Gold */
-    [data-theme="luxury-gold"] {
-      --bg-primary: #080705;
-      --bg-surface: #14110b;
-      --bg-elevated: #1f1b12;
-      --border-color: #42361e;
-      --text-primary: #fef9e7;
-      --text-secondary: #d4b978;
-      --text-muted: #9e864e;
-      --accent: #d4af37;
-      --accent-hover: #b8952a;
-      --accent-soft: rgba(212, 175, 55, 0.16);
-    }
-
-    /* Theme 6: Soft Mint */
-    [data-theme="soft-mint"] {
-      --bg-primary: #ecfdf5;
-      --bg-surface: #ffffff;
-      --bg-elevated: #f0fdf4;
-      --border-color: #a7f3d0;
-      --text-primary: #064e3b;
-      --text-secondary: #047857;
-      --text-muted: #059669;
-      --accent: #059669;
-      --accent-hover: #047857;
-      --accent-soft: rgba(5, 150, 105, 0.12);
-      --shadow: 0 2px 12px rgba(6, 78, 59, 0.08);
-    }
-
-    /* Static Seasonal Overrides */
-    [data-seasonal="winter"] {
-      --border-color: #7dd3fc;
-      background-image: radial-gradient(circle at 12% 10%, rgba(186, 230, 253, 0.08) 0%, transparent 45%),
-                        radial-gradient(circle at 88% 85%, rgba(125, 211, 252, 0.06) 0%, transparent 40%);
-    }
-
-    [data-seasonal="christmas"] {
-      --border-color: #b91c1c;
-      background-image: radial-gradient(circle at 10% 8%, rgba(220, 38, 38, 0.08) 0%, transparent 40%),
-                        radial-gradient(circle at 90% 10%, rgba(22, 163, 74, 0.08) 0%, transparent 40%);
-    }
-
-    /* =====================================================================
-       2. RESET & BASE STYLES
+       STRICT STATIC UI RESET & DESIGN TOKENS
+       NO ANIMATIONS, NO TRANSITIONS, NO MOTION, NO EMOJI
        ===================================================================== */
     *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      animation: none !important;
+      transition: none !important;
+      scroll-behavior: auto !important;
     }
 
+    :root {
+      /* Default Theme: MIDNIGHT AURORA */
+      --bg-base: #060b0f;
+      --bg-aurora: radial-gradient(circle at 12% 8%, rgba(16, 185, 129, 0.16), transparent 42%),
+                   radial-gradient(circle at 88% 92%, rgba(6, 95, 70, 0.18), transparent 45%);
+      --surface-1: rgba(15, 23, 30, 0.88);
+      --surface-2: rgba(22, 34, 43, 0.94);
+      --surface-solid: #0f171e;
+      --border: rgba(52, 211, 153, 0.18);
+      --border-strong: rgba(52, 211, 153, 0.42);
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --accent-contrast: #03150e;
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.14);
+      --warning: #f59e0b;
+      --warning-soft: rgba(245, 158, 11, 0.14);
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.36);
+      --radius: 14px;
+      --radius-sm: 10px;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Thai", sans-serif;
+    }
+
+    /* 6 MAIN THEMES */
+    [data-theme="midnight-aurora"] {
+      --bg-base: #060b0f;
+      --bg-aurora: radial-gradient(circle at 12% 8%, rgba(16, 185, 129, 0.16), transparent 42%),
+                   radial-gradient(circle at 88% 92%, rgba(6, 95, 70, 0.18), transparent 45%);
+      --surface-1: rgba(15, 23, 30, 0.88);
+      --surface-2: rgba(22, 34, 43, 0.94);
+      --surface-solid: #0f171e;
+      --border: rgba(52, 211, 153, 0.18);
+      --border-strong: rgba(52, 211, 153, 0.42);
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --accent-contrast: #03150e;
+    }
+
+    [data-theme="pure-silver"] {
+      --bg-base: #f1f5f9;
+      --bg-aurora: radial-gradient(circle at 15% 10%, rgba(148, 163, 184, 0.25), transparent 45%),
+                   radial-gradient(circle at 85% 90%, rgba(203, 213, 225, 0.4), transparent 45%);
+      --surface-1: rgba(255, 255, 255, 0.92);
+      --surface-2: rgba(241, 245, 249, 0.96);
+      --surface-solid: #ffffff;
+      --border: rgba(100, 116, 139, 0.22);
+      --border-strong: rgba(71, 85, 105, 0.45);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent: #334155;
+      --accent-soft: rgba(51, 65, 85, 0.1);
+      --accent-contrast: #ffffff;
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+    }
+
+    [data-theme="electric-blue"] {
+      --bg-base: #060d1f;
+      --bg-aurora: radial-gradient(circle at 15% 10%, rgba(59, 130, 246, 0.22), transparent 45%),
+                   radial-gradient(circle at 85% 85%, rgba(14, 165, 233, 0.15), transparent 45%);
+      --surface-1: rgba(12, 23, 48, 0.9);
+      --surface-2: rgba(18, 34, 68, 0.94);
+      --surface-solid: #0c1730;
+      --border: rgba(59, 130, 246, 0.24);
+      --border-strong: rgba(96, 165, 250, 0.5);
+      --text-primary: #f8fafc;
+      --text-secondary: #93c5fd;
+      --text-muted: #60a5fa;
+      --accent: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.16);
+      --accent-contrast: #ffffff;
+    }
+
+    [data-theme="royal-violet"] {
+      --bg-base: #0e071a;
+      --bg-aurora: radial-gradient(circle at 12% 12%, rgba(168, 85, 247, 0.2), transparent 44%),
+                   radial-gradient(circle at 88% 88%, rgba(124, 58, 237, 0.18), transparent 44%);
+      --surface-1: rgba(24, 14, 42, 0.9);
+      --surface-2: rgba(34, 20, 58, 0.94);
+      --surface-solid: #180e2a;
+      --border: rgba(168, 85, 247, 0.24);
+      --border-strong: rgba(192, 132, 252, 0.5);
+      --text-primary: #faf5ff;
+      --text-secondary: #c4b5fd;
+      --text-muted: #9f7aea;
+      --accent: #a855f7;
+      --accent-soft: rgba(168, 85, 247, 0.16);
+      --accent-contrast: #ffffff;
+    }
+
+    [data-theme="luxury-gold"] {
+      --bg-base: #0a0906;
+      --bg-aurora: radial-gradient(circle at 15% 10%, rgba(212, 175, 55, 0.16), transparent 42%),
+                   radial-gradient(circle at 85% 90%, rgba(161, 130, 40, 0.12), transparent 45%);
+      --surface-1: rgba(20, 18, 13, 0.92);
+      --surface-2: rgba(30, 26, 18, 0.95);
+      --surface-solid: #14120d;
+      --border: rgba(212, 175, 55, 0.26);
+      --border-strong: rgba(212, 175, 55, 0.55);
+      --text-primary: #fefce8;
+      --text-secondary: #d4c385;
+      --text-muted: #a1925c;
+      --accent: #d4af37;
+      --accent-soft: rgba(212, 175, 55, 0.16);
+      --accent-contrast: #0a0906;
+    }
+
+    [data-theme="soft-mint"] {
+      --bg-base: #edf7f4;
+      --bg-aurora: radial-gradient(circle at 15% 10%, rgba(16, 185, 129, 0.14), transparent 45%),
+                   radial-gradient(circle at 85% 90%, rgba(45, 212, 191, 0.14), transparent 45%);
+      --surface-1: rgba(255, 255, 255, 0.92);
+      --surface-2: rgba(236, 253, 245, 0.95);
+      --surface-solid: #ffffff;
+      --border: rgba(16, 185, 129, 0.22);
+      --border-strong: rgba(5, 150, 105, 0.45);
+      --text-primary: #064e3b;
+      --text-secondary: #047857;
+      --text-muted: #059669;
+      --accent: #059669;
+      --accent-soft: rgba(5, 150, 105, 0.12);
+      --accent-contrast: #ffffff;
+      --shadow: 0 6px 20px rgba(6, 78, 59, 0.08);
+    }
+
+    /* STATIC SEASONAL OVERLAYS (NON-BLOCKING, NO MOTION) */
+    .seasonal-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+      display: none;
+    }
+    body[data-seasonal="winter"] .seasonal-layer.winter-layer,
+    body[data-seasonal="christmas"] .seasonal-layer.christmas-layer {
+      display: block;
+    }
+    body[data-seasonal="winter"] {
+      --bg-aurora: radial-gradient(circle at 10% 10%, rgba(186, 230, 253, 0.22), transparent 45%),
+                   radial-gradient(circle at 90% 90%, rgba(125, 211, 252, 0.14), transparent 45%);
+    }
+    body[data-seasonal="christmas"] {
+      --bg-aurora: radial-gradient(circle at 12% 8%, rgba(220, 38, 38, 0.16), transparent 42%),
+                   radial-gradient(circle at 88% 8%, rgba(22, 163, 74, 0.16), transparent 42%),
+                   radial-gradient(circle at 50% 95%, rgba(234, 179, 8, 0.12), transparent 45%);
+    }
+
+    /* BASE LAYOUT */
     html, body {
-      height: 100%;
       width: 100%;
-      background-color: var(--bg-primary);
+      min-height: 100%;
+      font-family: var(--font-sans);
+      background-color: var(--bg-base);
+      background-image: var(--bg-aurora);
+      background-attachment: fixed;
       color: var(--text-primary);
-      font-family: var(--font-family);
-      font-size: 14px;
       line-height: 1.5;
       overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
     }
 
-    /* Static seasonal decorative bar (non-interactive) */
-    .seasonal-banner-decor {
-      display: none;
-      width: 100%;
-      padding: 6px 16px;
-      font-size: 11px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      text-align: center;
-      font-weight: 600;
-      pointer-events: none;
-      user-select: none;
-    }
-    [data-seasonal="winter"] .seasonal-banner-decor.winter-decor {
-      display: block;
-      background: linear-gradient(90deg, rgba(56,189,248,0.18), rgba(224,242,254,0.18), rgba(56,189,248,0.18));
-      color: var(--text-primary);
-      border-bottom: 1px solid #7dd3fc;
-    }
-    [data-seasonal="christmas"] .seasonal-banner-decor.christmas-decor {
-      display: block;
-      background: linear-gradient(90deg, rgba(185,28,28,0.28), rgba(21,128,61,0.28), rgba(212,175,55,0.28), rgba(185,28,28,0.28));
-      color: var(--text-primary);
-      border-bottom: 1px solid #d4af37;
-    }
-
-    /* =====================================================================
-       3. LAYOUT SHELL (SIDEBAR + MAIN + MOBILE NAV)
-       ===================================================================== */
     .app-shell {
+      position: relative;
+      z-index: 1;
       display: flex;
       min-height: 100vh;
       width: 100%;
     }
 
+    /* SIDEBAR NAVIGATION (DESKTOP) */
     .sidebar {
-      width: 248px;
+      width: 256px;
       flex-shrink: 0;
-      background-color: var(--bg-surface);
-      border-right: 1px solid var(--border-color);
+      background: var(--surface-1);
+      border-right: 1px solid var(--border);
       display: flex;
       flex-direction: column;
+      padding: 18px 12px;
       position: sticky;
       top: 0;
       height: 100vh;
       overflow-y: auto;
     }
 
-    .brand-box {
-      padding: 20px 18px;
-      border-bottom: 1px solid var(--border-color);
+    .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
+      padding: 8px 10px 18px 10px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
     }
-
     .brand-icon {
       width: 36px;
       height: 36px;
-      border-radius: var(--radius-sm);
-      background-color: var(--accent-soft);
-      border: 1px solid var(--accent);
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border-strong);
+      color: var(--accent);
       display: flex;
       align-items: center;
       justify-content: center;
-      color: var(--accent);
       flex-shrink: 0;
     }
-
-    .brand-text h1 {
+    .brand-title {
       font-size: 13px;
       font-weight: 700;
       letter-spacing: 0.04em;
+      line-height: 1.25;
       color: var(--text-primary);
-      line-height: 1.2;
     }
-
-    .brand-text span {
+    .brand-sub {
       font-size: 11px;
-      color: var(--text-muted);
-      display: block;
+      color: var(--text-secondary);
+      margin-top: 2px;
     }
 
     .nav-list {
-      list-style: none;
-      padding: 12px 10px;
-      flex: 1;
       display: flex;
       flex-direction: column;
       gap: 4px;
+      flex: 1;
     }
-
     .nav-btn {
       width: 100%;
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       padding: 11px 12px;
       border-radius: var(--radius-sm);
       border: 1px solid transparent;
@@ -258,271 +260,247 @@
       color: var(--text-secondary);
       font-size: 13px;
       font-weight: 500;
-      cursor: pointer;
       text-align: left;
+      cursor: pointer;
     }
-
-    .nav-btn:hover {
-      background-color: var(--bg-elevated);
-      color: var(--text-primary);
-    }
-
-    .nav-btn.active {
-      background-color: var(--accent-soft);
-      border-color: var(--accent);
-      color: var(--text-primary);
-      font-weight: 600;
-    }
-
     .nav-btn svg {
       width: 18px;
       height: 18px;
       flex-shrink: 0;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 1.75;
-      stroke-linecap: round;
-      stroke-linejoin: round;
+    }
+    .nav-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--border-strong);
+      color: var(--accent);
+      font-weight: 600;
     }
 
     .sidebar-footer {
-      padding: 14px 18px;
-      border-top: 1px solid var(--border-color);
-      font-size: 11px;
-      color: var(--text-muted);
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 12px;
+    }
+
+    /* MAIN CONTENT */
+    .main-area {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 76px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 20px;
+      background: var(--surface-1);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .topbar-left h1 {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .topbar-left p {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .status-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 4px 8px;
+      padding: 6px 12px;
       border-radius: 999px;
-      background-color: var(--accent-soft);
-      color: var(--accent);
       font-size: 11px;
       font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-primary);
+    }
+    .status-pill.open {
+      border-color: var(--border-strong);
+      color: var(--accent);
     }
     .status-pill.closed {
-      background-color: var(--danger-soft);
+      border-color: var(--danger);
+      background: var(--danger-soft);
       color: var(--danger);
     }
-
-    .main-area {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
     }
 
-    .topbar {
-      height: 60px;
-      background-color: var(--bg-surface);
-      border-bottom: 1px solid var(--border-color);
-      padding: 0 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      position: sticky;
-      top: 0;
-      z-index: 20;
-    }
-
-    .topbar-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
-
-    .mobile-menu-btn {
-      display: none;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-color);
-      color: var(--text-primary);
-      padding: 8px;
-      border-radius: var(--radius-sm);
-      cursor: pointer;
-    }
-
-    .page-title {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--text-primary);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .topbar-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .icon-btn {
-      position: relative;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-color);
-      color: var(--text-primary);
-      width: 38px;
-      height: 38px;
-      border-radius: var(--radius-sm);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-
-    .badge-dot {
-      position: absolute;
-      top: 5px;
-      right: 5px;
-      min-width: 16px;
-      height: 16px;
-      padding: 0 4px;
-      border-radius: 999px;
-      background-color: var(--danger);
-      color: #fff;
-      font-size: 10px;
-      font-weight: 700;
-      display: none;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .content-wrapper {
+    .content {
       padding: 20px;
-      max-width: 1280px;
       width: 100%;
+      max-width: 1280px;
       margin: 0 auto;
     }
 
-    .page-section {
+    /* BANNER FOR CLOSURE / NOTIFICATIONS */
+    .system-banner {
+      display: none;
+      margin-bottom: 16px;
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      border: 1px solid var(--danger);
+      background: var(--danger-soft);
+      color: var(--text-primary);
+      font-size: 13px;
+    }
+    .system-banner.warning {
+      border-color: var(--warning);
+      background: var(--warning-soft);
+    }
+    .system-banner.show {
+      display: block;
+    }
+    .system-banner strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    /* PAGES */
+    .page {
       display: none;
     }
-    .page-section.active {
+    .page.active {
       display: block;
     }
 
-    /* =====================================================================
-       4. CARDS, GRIDS, BUTTONS, FORMS
-       ===================================================================== */
-    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    /* CARDS & GRIDS */
+    .grid {
+      display: grid;
+      gap: 14px;
+    }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 
     .card {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
-      padding: 18px;
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
       box-shadow: var(--shadow);
+      min-width: 0;
     }
-
     .card-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
-
     .card-title {
       font-size: 14px;
-      font-weight: 700;
+      font-weight: 600;
       color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
-
-    .card-subtitle {
-      font-size: 12px;
-      color: var(--text-muted);
+    .card-title svg {
+      width: 17px;
+      height: 17px;
+      color: var(--accent);
     }
-
     .stat-label {
       font-size: 12px;
       color: var(--text-secondary);
       margin-bottom: 6px;
     }
-
     .stat-value {
       font-size: 24px;
       font-weight: 700;
-      color: var(--text-primary);
-      font-variant-numeric: tabular-nums;
       letter-spacing: -0.02em;
+      color: var(--text-primary);
+      word-break: break-word;
     }
-
-    .stat-value.accent { color: var(--accent); }
-    .stat-value.lg { font-size: 32px; }
-
-    .stat-meta {
-      font-size: 12px;
+    .stat-value.accent {
+      color: var(--accent);
+    }
+    .stat-sub {
+      font-size: 11px;
       color: var(--text-muted);
       margin-top: 6px;
     }
 
+    /* PROGRESS BAR */
     .progress-track {
       width: 100%;
       height: 10px;
       border-radius: 999px;
-      background-color: var(--bg-elevated);
-      border: 1px solid var(--border-color);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
       overflow: hidden;
-      margin: 10px 0;
+      margin-top: 10px;
     }
-
     .progress-fill {
       height: 100%;
-      background-color: var(--accent);
+      background: var(--accent);
       width: 0%;
     }
 
+    /* BUTTONS */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 10px 16px;
+      padding: 11px 16px;
       border-radius: var(--radius-sm);
-      border: 1px solid var(--border-color);
-      background-color: var(--bg-elevated);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
       color: var(--text-primary);
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
+      min-height: 44px;
     }
-
-    .btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
     .btn-primary {
-      background-color: var(--accent);
+      background: var(--accent);
       border-color: var(--accent);
-      color: #ffffff;
+      color: var(--accent-contrast);
     }
-    .btn-primary:hover:not(:disabled) {
-      background-color: var(--accent-hover);
-    }
-
     .btn-danger {
-      background-color: var(--danger-soft);
+      background: var(--danger-soft);
       border-color: var(--danger);
       color: var(--danger);
     }
-
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
     .btn-sm {
-      padding: 6px 10px;
+      padding: 7px 12px;
+      min-height: 36px;
       font-size: 12px;
     }
 
+    /* FORMS */
     .form-group {
       margin-bottom: 12px;
     }
-
     .form-label {
       display: block;
       font-size: 12px;
@@ -530,133 +508,79 @@
       color: var(--text-secondary);
       margin-bottom: 6px;
     }
-
-    .form-control {
+    .form-input, .form-select, .form-textarea {
       width: 100%;
-      padding: 10px 12px;
+      padding: 11px 12px;
       border-radius: var(--radius-sm);
-      border: 1px solid var(--border-color);
-      background-color: var(--bg-elevated);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
       color: var(--text-primary);
       font-size: 14px;
       font-family: inherit;
+      outline: none;
+    }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: var(--accent);
     }
 
-    .form-control:focus {
-      outline: 2px solid var(--accent);
-      outline-offset: 0;
+    /* POS KEYPAD */
+    .pos-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 16px;
     }
-
-    .alert-banner {
-      padding: 14px 16px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--warning);
-      background-color: var(--warning-soft);
-      color: var(--text-primary);
-      margin-bottom: 16px;
-      font-size: 13px;
-    }
-
-    .alert-banner.danger {
-      border-color: var(--danger);
-      background-color: var(--danger-soft);
-    }
-
-    .alert-banner.info {
-      border-color: var(--info);
-      background-color: var(--info-soft);
-    }
-
-    .alert-banner strong {
-      display: block;
-      margin-bottom: 4px;
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 3px 8px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 600;
-      border: 1px solid var(--border-color);
-      background-color: var(--bg-elevated);
-      color: var(--text-secondary);
-    }
-    .badge.success { background-color: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
-    .badge.danger { background-color: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
-    .badge.warning { background-color: var(--warning-soft); border-color: var(--warning); color: var(--warning); }
-
-    /* =====================================================================
-       5. POS KEYPAD & RECEIPT
-       ===================================================================== */
-    .pos-amount-display {
-      background-color: var(--bg-primary);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
+    .pos-display {
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
       padding: 18px;
       text-align: right;
       margin-bottom: 12px;
     }
-    .pos-amount-display .currency {
-      font-size: 12px;
-      color: var(--text-muted);
-      letter-spacing: 0.08em;
+    .pos-display-label {
+      font-size: 11px;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-align: left;
     }
-    .pos-amount-display .amount-text {
+    .pos-amount-text {
       font-size: 36px;
       font-weight: 700;
       color: var(--accent);
-      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      margin-top: 4px;
       word-break: break-all;
     }
-
     .quick-amounts {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 8px;
       margin-bottom: 12px;
     }
-
-    .keypad-grid {
+    .keypad {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      margin-bottom: 14px;
     }
-
     .key-btn {
-      padding: 16px 8px;
-      font-size: 20px;
-      font-weight: 700;
+      padding: 16px 10px;
       border-radius: var(--radius-sm);
-      border: 1px solid var(--border-color);
-      background-color: var(--bg-elevated);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
       color: var(--text-primary);
+      font-size: 20px;
+      font-weight: 600;
       cursor: pointer;
+      min-height: 54px;
     }
-    .key-btn:active {
-      background-color: var(--accent-soft);
-      border-color: var(--accent);
-    }
-
-    .receipt-box {
-      background-color: var(--bg-primary);
-      border: 1px dashed var(--border-color);
-      border-radius: var(--radius-md);
-      padding: 18px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 12px;
-    }
-    .receipt-row {
-      display: flex;
-      justify-content: space-between;
-      padding: 4px 0;
-      border-bottom: 1px solid rgba(255,255,255,0.05);
+    .key-btn.action {
+      color: var(--accent);
+      border-color: var(--border-strong);
+      font-size: 14px;
     }
 
-    /* =====================================================================
-       6. TABLES
-       ===================================================================== */
+    /* TABLES */
     .table-wrap {
       width: 100%;
       overflow-x: auto;
@@ -669,402 +593,464 @@
     th, td {
       padding: 10px 12px;
       text-align: left;
-      border-bottom: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border);
       white-space: nowrap;
     }
     th {
-      color: var(--text-secondary);
+      font-size: 11px;
       font-weight: 600;
-      font-size: 12px;
-      background-color: var(--bg-elevated);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+      background: var(--surface-2);
     }
 
-    /* =====================================================================
-       7. MODAL & TOAST
-       ===================================================================== */
-    .modal-overlay {
+    /* BADGES */
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-secondary);
+    }
+    .badge.success {
+      border-color: var(--border-strong);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .badge.danger {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+    .badge.warning {
+      border-color: var(--warning);
+      background: var(--warning-soft);
+      color: var(--warning);
+    }
+
+    /* MODAL */
+    .modal-backdrop {
       position: fixed;
       inset: 0;
       background: rgba(0, 0, 0, 0.72);
+      z-index: 100;
       display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 100;
     }
-    .modal-overlay.open {
+    .modal-backdrop.open {
       display: flex;
     }
-    .modal-box {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-lg);
-      max-width: 520px;
+    .modal {
       width: 100%;
+      max-width: 480px;
       max-height: 90vh;
       overflow-y: auto;
+      background: var(--surface-solid);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
       padding: 20px;
-    }
-
-    .toast-box {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      z-index: 120;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      max-width: 340px;
-    }
-    .toast-item {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--accent);
-      border-left: 4px solid var(--accent);
-      color: var(--text-primary);
-      padding: 12px 14px;
-      border-radius: var(--radius-sm);
       box-shadow: var(--shadow);
+    }
+    .modal-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .receipt-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--border);
       font-size: 13px;
     }
-    .toast-item.error {
-      border-color: var(--danger);
-      border-left-color: var(--danger);
-    }
 
-    .stage-grid {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-    .stage-card {
-      background-color: var(--bg-elevated);
-      border: 1px solid var(--border-color);
+    /* TOAST (STATIC MESSAGE BOX) */
+    .toast {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 200;
+      max-width: 360px;
+      padding: 12px 16px;
       border-radius: var(--radius-sm);
-      padding: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-solid);
+      color: var(--text-primary);
+      font-size: 13px;
+      box-shadow: var(--shadow);
+      display: none;
     }
-    .stage-card.active {
-      border-color: var(--accent);
-      background-color: var(--accent-soft);
+    .toast.show {
+      display: block;
+    }
+    .toast.error {
+      border-color: var(--danger);
+      color: var(--danger);
     }
 
-    /* =====================================================================
-       8. RESPONSIVE
-       ===================================================================== */
+    /* MOBILE BOTTOM NAV */
+    .bottom-nav {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 30;
+      background: var(--surface-solid);
+      border-top: 1px solid var(--border);
+      padding: 6px 6px max(6px, env(safe-area-inset-bottom));
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+    }
+    .bottom-nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 7px 2px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 10px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .bottom-nav-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+    .bottom-nav-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--border-strong);
+    }
+
+    /* THEME SWATCHES */
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .theme-card {
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      cursor: pointer;
+      text-align: left;
+      color: var(--text-primary);
+    }
+    .theme-card.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .theme-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      margin-bottom: 6px;
+      border: 1px solid rgba(255,255,255,0.25);
+    }
+
+    /* RESPONSIVE */
     @media (max-width: 1024px) {
       .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .stage-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .pos-layout { grid-template-columns: 1fr; }
     }
-    @media (max-width: 820px) {
-      .sidebar {
-        position: fixed;
-        left: -260px;
-        top: 0;
-        z-index: 60;
-      }
-      .sidebar.open {
-        left: 0;
-      }
-      .mobile-menu-btn {
-        display: inline-flex;
-      }
-      .grid-2, .grid-3 { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 520px) {
-      .grid-4 { grid-template-columns: 1fr; }
-      .stage-grid { grid-template-columns: 1fr; }
-      .quick-amounts { grid-template-columns: repeat(2, 1fr); }
-      .content-wrapper { padding: 12px; }
+    @media (max-width: 768px) {
+      .sidebar { display: none; }
+      .bottom-nav { display: grid; }
+      .content { padding: 14px; }
+      .topbar { padding: 12px 14px; }
+      .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .theme-grid { grid-template-columns: repeat(2, 1fr); }
+      .stat-value { font-size: 22px; }
     }
   </style>
 </head>
-<body>
+<body data-theme="midnight-aurora" data-seasonal="none">
 
-  <!-- STATIC SEASONAL DECORATIONS (NON-INTERACTIVE) -->
-  <div class="seasonal-banner-decor winter-decor">WINTER DISPLAY MODE — FROST PALETTE ACTIVE</div>
-  <div class="seasonal-banner-decor christmas-decor">CHRISTMAS DISPLAY MODE — SEASONAL PALETTE ACTIVE</div>
+  <!-- STATIC WINTER DECORATION (NO MOTION) -->
+  <div class="seasonal-layer winter-layer" aria-hidden="true">
+    <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" opacity="0.16">
+      <g stroke="#bae6fd" stroke-width="1.5" fill="none">
+        <path d="M80 60 v40 M60 80 h40 M66 66 l28 28 M94 66 l-28 28"/>
+        <path d="M260 140 v32 M244 156 h32 M249 145 l22 22 M271 145 l-22 22"/>
+        <path d="M92% 90 v40"/>
+      </g>
+      <circle cx="15%" cy="12%" r="2.5" fill="#e0f2fe"/>
+      <circle cx="38%" cy="8%" r="2" fill="#e0f2fe"/>
+      <circle cx="62%" cy="14%" r="3" fill="#e0f2fe"/>
+      <circle cx="84%" cy="10%" r="2.5" fill="#e0f2fe"/>
+      <circle cx="91%" cy="28%" r="2" fill="#e0f2fe"/>
+      <circle cx="7%" cy="42%" r="2" fill="#e0f2fe"/>
+    </svg>
+  </div>
+
+  <!-- STATIC CHRISTMAS DECORATION (NO MOTION) -->
+  <div class="seasonal-layer christmas-layer" aria-hidden="true">
+    <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" opacity="0.16">
+      <g fill="#22c55e" stroke="#eab308" stroke-width="1.2">
+        <polygon points="80,10 50,55 110,55"/>
+        <polygon points="80,35 42,85 118,85"/>
+        <polygon points="80,62 34,120 126,120"/>
+      </g>
+      <circle cx="20%" cy="6%" r="4" fill="#ef4444"/>
+      <circle cx="40%" cy="4%" r="4" fill="#eab308"/>
+      <circle cx="60%" cy="6%" r="4" fill="#22c55e"/>
+      <circle cx="80%" cy="4%" r="4" fill="#ef4444"/>
+    </svg>
+  </div>
+
+  <!-- TOAST MESSAGE BOX -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <div class="app-shell">
-    <!-- SIDEBAR NAVIGATION -->
-    <aside class="sidebar" id="sidebar">
-      <div class="brand-box">
+    <!-- DESKTOP SIDEBAR -->
+    <aside class="sidebar">
+      <div class="brand">
         <div class="brand-icon">
-          <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none" stroke-width="2">
-            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
-          </svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
         </div>
-        <div class="brand-text">
-          <h1>AUTOMATIC SAVINGS</h1>
-          <span>MILLIONAIRE</span>
+        <div>
+          <div class="brand-title">AUTOMATIC SAVINGS</div>
+          <div class="brand-sub">1 THB to 1,000,000 THB</div>
         </div>
       </div>
 
-      <ul class="nav-list" id="navList">
-        <li><button class="nav-btn active" data-page="dashboard">
-          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
-          Dashboard
-        </button></li>
-        <li><button class="nav-btn" data-page="pos">
-          <svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="10" y2="10"/><line x1="14" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="10" y2="14"/><line x1="14" y1="14" x2="16" y2="14"/><line x1="8" y1="18" x2="16" y2="18"/></svg>
-          Saving POS
-        </button></li>
-        <li><button class="nav-btn" data-page="ladder">
-          <svg viewBox="0 0 24 24"><line x1="7" y1="3" x2="7" y2="21"/><line x1="17" y1="3" x2="17" y2="21"/><line x1="7" y1="7" x2="17" y2="7"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="7" y1="17" x2="17" y2="17"/></svg>
-          Savings Ladder
-        </button></li>
-        <li><button class="nav-btn" data-page="mission">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>
-          Monthly Mission
-        </button></li>
-        <li><button class="nav-btn" data-page="rank">
-          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          Saving Rank
-        </button></li>
-        <li><button class="nav-btn" data-page="assistant">
-          <svg viewBox="0 0 24 24"><path d="M12 2a4 4 0 0 1 4 4v2h1a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-6a3 3 0 0 1 3-3h1V6a4 4 0 0 1 4-4z"/><line x1="9" y1="13" x2="9" y2="13.01"/><line x1="15" y1="13" x2="15" y2="13.01"/></svg>
-          AI Assistant
-        </button></li>
-        <li><button class="nav-btn" data-page="reports">
-          <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-          Report &amp; Analytics
-        </button></li>
-        <li><button class="nav-btn" data-page="history">
-          <svg viewBox="0 0 24 24"><path d="M3 3v5h5"/><path d="M3.05 13A9 9 0 1 0 6 5.3L3 8"/><polyline points="12 7 12 12 15 15"/></svg>
-          Savings History
-        </button></li>
-        <li><button class="nav-btn" data-page="settings">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-          Settings
-        </button></li>
-      </ul>
+      <nav class="nav-list" id="sidebarNav"></nav>
 
       <div class="sidebar-footer">
-        <div class="status-pill" id="operatingStatusPill">OPERATING: NORMAL</div>
-        <div style="margin-top:8px;">Local Offline Storage</div>
+        <div class="stat-label" style="margin-bottom:4px;">Storage Engine</div>
+        <div style="font-weight:600; color:var(--accent);" id="dbStatusText">IndexedDB Local-First</div>
+        <div class="stat-sub" id="bkkClockText">Asia/Bangkok</div>
       </div>
     </aside>
 
-    <!-- MAIN CONTENT AREA -->
+    <!-- MAIN AREA -->
     <div class="main-area">
       <header class="topbar">
         <div class="topbar-left">
-          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
-            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-          </button>
-          <div class="page-title" id="pageTitle">Dashboard</div>
+          <h1 id="pageTitle">Dashboard</h1>
+          <p id="pageSubtitle">Main Savings Account Overview</p>
         </div>
         <div class="topbar-right">
-          <button class="btn btn-primary btn-sm" id="quickPosBtn">Save Now</button>
-          <button class="icon-btn" id="notifOpenBtn" aria-label="Notifications">
-            <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="1.75"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-            <span class="badge-dot" id="notifBadge">0</span>
+          <div id="systemStatusPill" class="status-pill open">
+            <span class="status-dot"></span>
+            <span id="systemStatusLabel">SYSTEM OPEN</span>
+          </div>
+          <button type="button" class="btn btn-sm" id="btnOpenNotifications">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span id="notifBadge">0</span>
           </button>
         </div>
       </header>
 
-      <main class="content-wrapper">
-        <!-- OFFICIAL CHRISTMAS OPERATING ANNOUNCEMENT BANNER -->
-        <div id="christmasScheduleBanner" class="alert-banner info" style="display:none;">
-          <strong>CHRISTMAS DAY OPERATING ANNOUNCEMENT</strong>
-          The system will temporarily close on December 25, 2026, from 12:00 PM to 11:59 PM.
-          The system will reopen on December 26, 2026, at 12:01 AM.
+      <main class="content">
+        <!-- OFFICIAL CLOSURE BANNER -->
+        <div id="closureBanner" class="system-banner">
+          <strong id="closureBannerTitle">ประกาศปิดทำการชั่วคราว (Christmas Closure)</strong>
+          <div id="closureBannerBody"></div>
         </div>
 
-        <!-- ===============================================================
-             PAGE 01: DASHBOARD
-             =============================================================== -->
-        <section id="page-dashboard" class="page-section active">
-          <div class="grid-4" style="margin-bottom:16px;">
+        <!-- PAGE 01: DASHBOARD -->
+        <section id="page-dashboard" class="page active">
+          <div class="grid grid-4" style="margin-bottom:14px;">
             <div class="card">
-              <div class="stat-label">Actual Savings Balance</div>
-              <div class="stat-value accent" id="dashBalance">0.00 THB</div>
-              <div class="stat-meta">Single primary account (Verified ACTIVE)</div>
+              <div class="stat-label">ยอดเงินออมจริง (ACTIVE)</div>
+              <div class="stat-value accent" id="dashTotalSaved">0.00 THB</div>
+              <div class="stat-sub">เป้าหมายหลัก: 1,000,000.00 THB</div>
             </div>
             <div class="card">
-              <div class="stat-label">Target Goal</div>
-              <div class="stat-value">1,000,000.00 THB</div>
-              <div class="stat-meta" id="dashRemaining">Remaining: 1,000,000.00 THB</div>
+              <div class="stat-label">ความสำเร็จรวม (365 วัน)</div>
+              <div class="stat-value" id="dashPercent">0.00%</div>
+              <div class="progress-track"><div class="progress-fill" id="dashProgressBar"></div></div>
             </div>
             <div class="card">
-              <div class="stat-label">Today's Savings Target</div>
+              <div class="stat-label">เป้าหมายวันนี้</div>
               <div class="stat-value" id="dashTodayTarget">1.00 THB</div>
-              <div class="stat-meta" id="dashTodayActual">Saved today: 0.00 THB</div>
+              <div class="stat-sub" id="dashTodaySavedText">ออมวันนี้แล้ว: 0.00 THB</div>
             </div>
             <div class="card">
-              <div class="stat-label">Current Saving Rank</div>
-              <div class="stat-value" id="dashRank" style="font-size:20px;">STARTER SAVER</div>
-              <div class="stat-meta" id="dashExp">0 EXP (Gamification only)</div>
+              <div class="stat-label">Rank ปัจจุบัน</div>
+              <div class="stat-value" id="dashRank" style="font-size:19px;">STARTER SAVER</div>
+              <div class="stat-sub" id="dashExp">0 EXP</div>
             </div>
           </div>
 
-          <div class="card" style="margin-bottom:16px;">
-            <div class="card-header">
-              <div>
-                <div class="card-title">365-Day Progress to 1,000,000 THB</div>
-                <div class="card-subtitle" id="dashDayStatus">Day 1 of 365 — Stage 1: BEGINNER</div>
+          <div class="grid grid-2" style="margin-bottom:14px;">
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                  กราฟการออมสะสม (14 รายการล่าสุด)
+                </div>
+                <span class="badge success" id="dashDaysCount">0 วัน</span>
               </div>
-              <div class="stat-value accent" id="dashPct" style="font-size:20px;">0.00%</div>
+              <div id="dashChart" style="width:100%; height:190px;"></div>
             </div>
-            <div class="progress-track">
-              <div class="progress-fill" id="dashProgressBar"></div>
-            </div>
-            <div class="grid-3" style="margin-top:12px;">
-              <div>
-                <span class="stat-label">Required Daily Avg (Remaining)</span>
-                <div id="dashRequiredAvg" style="font-weight:700;">2,739.73 THB</div>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10H12V2z"/></svg>
+                  AI Daily Insight (Automatic Local)
+                </div>
+                <span class="badge">READ-ONLY</span>
               </div>
-              <div>
-                <span class="stat-label">Active Saving Days</span>
-                <div id="dashSavingDays" style="font-weight:700;">0 Days</div>
-              </div>
-              <div>
-                <span class="stat-label">Ladder Validation</span>
-                <div id="dashLadderCheck" style="font-weight:700; color:var(--accent);">Exact 1,000,000.00 THB</div>
+              <div id="dashAiBox" style="font-size:13px; color:var(--text-secondary); line-height:1.65;"></div>
+              <div style="margin-top:14px; display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-primary" onclick="App.navigate('pos')">เปิดหน้า Saving POS</button>
+                <button type="button" class="btn" onclick="App.navigate('ladder')">ดูตาราง 365 วัน</button>
               </div>
             </div>
           </div>
 
-          <div class="grid-2">
+          <div class="grid grid-2">
             <div class="card">
               <div class="card-header">
-                <div class="card-title">Savings Growth Graph</div>
-                <span class="badge">Last 14 Active Days</span>
+                <div class="card-title">ภารกิจปัจจุบัน (Monthly Mission)</div>
+                <button type="button" class="btn btn-sm" onclick="App.navigate('mission')">ดูทั้งหมด</button>
               </div>
-              <div id="dashGraphContainer" style="width:100%; height:200px;"></div>
+              <div id="dashMissionBox"></div>
             </div>
             <div class="card">
               <div class="card-header">
-                <div class="card-title">Daily Automatic AI Insight</div>
-                <span class="badge success">Local Rule-Based</span>
+                <div class="card-title">สถานะระบบ (System Status)</div>
+                <span class="badge success" id="dashIntegrityBadge">VERIFIED</span>
               </div>
-              <div id="dashAiInsight" style="font-size:13px; color:var(--text-secondary); line-height:1.65;"></div>
-              <div style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border-color);">
-                <div class="card-title" style="font-size:13px; margin-bottom:8px;">Active Missions</div>
-                <div id="dashActiveMissions"></div>
-              </div>
+              <div id="dashSystemBox" style="font-size:13px; color:var(--text-secondary); display:grid; gap:6px;"></div>
             </div>
           </div>
         </section>
 
-        <!-- ===============================================================
-             PAGE 02: SAVING POS
-             =============================================================== -->
-        <section id="page-pos" class="page-section">
-          <div id="posLockedBanner" class="alert-banner danger" style="display:none;">
-            <strong>RESTRICTED OPERATING MODE</strong>
-            POS savings transactions are temporarily disabled for the Christmas Day operating schedule. All historical records remain safe in read-only mode.
-          </div>
-
-          <div class="grid-2">
+        <!-- PAGE 02: SAVING POS -->
+        <section id="page-pos" class="page">
+          <div class="pos-layout">
             <div class="card">
               <div class="card-header">
-                <div class="card-title">POS Saving Terminal</div>
-                <span class="badge">Single Savings Account</span>
+                <div class="card-title">POS Saving Keypad</div>
+                <span class="badge" id="posStatusBadge">READY</span>
               </div>
-
-              <div class="pos-amount-display">
-                <div class="currency">AMOUNT (THB)</div>
-                <div class="amount-text" id="posAmountDisplay">0</div>
+              <div class="pos-display">
+                <div class="pos-display-label">จำนวนเงินออม (บาท)</div>
+                <div class="pos-amount-text" id="posAmountDisplay">0.00</div>
               </div>
-
               <div class="quick-amounts">
-                <button class="btn btn-sm" data-quick="1">+1</button>
-                <button class="btn btn-sm" data-quick="10">+10</button>
-                <button class="btn btn-sm" data-quick="50">+50</button>
-                <button class="btn btn-sm" data-quick="100">+100</button>
-                <button class="btn btn-sm" data-quick="500">+500</button>
-                <button class="btn btn-sm" data-quick="1000">+1,000</button>
-                <button class="btn btn-sm" data-quick="target">Today Target</button>
-                <button class="btn btn-sm btn-danger" id="posClearBtn">Clear</button>
+                <button type="button" class="btn btn-sm" onclick="POS.addQuick(1)">+1</button>
+                <button type="button" class="btn btn-sm" onclick="POS.addQuick(20)">+20</button>
+                <button type="button" class="btn btn-sm" onclick="POS.addQuick(100)">+100</button>
+                <button type="button" class="btn btn-sm" onclick="POS.addQuick(500)">+500</button>
+                <button type="button" class="btn btn-sm" onclick="POS.addQuick(1000)">+1,000</button>
+                <button type="button" class="btn btn-sm" onclick="POS.addQuick(2740)">+2,740</button>
+                <button type="button" class="btn btn-sm" onclick="POS.setTodayTarget()">ตามเป้าวันนี้</button>
+                <button type="button" class="btn btn-sm" onclick="POS.clear()">ล้างยอด</button>
               </div>
-
-              <div class="keypad-grid" id="posKeypad">
-                <button class="key-btn" data-key="7">7</button>
-                <button class="key-btn" data-key="8">8</button>
-                <button class="key-btn" data-key="9">9</button>
-                <button class="key-btn" data-key="4">4</button>
-                <button class="key-btn" data-key="5">5</button>
-                <button class="key-btn" data-key="6">6</button>
-                <button class="key-btn" data-key="1">1</button>
-                <button class="key-btn" data-key="2">2</button>
-                <button class="key-btn" data-key="3">3</button>
-                <button class="key-btn" data-key="0">0</button>
-                <button class="key-btn" data-key=".">.</button>
-                <button class="key-btn" data-key="back">DEL</button>
+              <div class="keypad">
+                <button type="button" class="key-btn" onclick="POS.press('1')">1</button>
+                <button type="button" class="key-btn" onclick="POS.press('2')">2</button>
+                <button type="button" class="key-btn" onclick="POS.press('3')">3</button>
+                <button type="button" class="key-btn" onclick="POS.press('4')">4</button>
+                <button type="button" class="key-btn" onclick="POS.press('5')">5</button>
+                <button type="button" class="key-btn" onclick="POS.press('6')">6</button>
+                <button type="button" class="key-btn" onclick="POS.press('7')">7</button>
+                <button type="button" class="key-btn" onclick="POS.press('8')">8</button>
+                <button type="button" class="key-btn" onclick="POS.press('9')">9</button>
+                <button type="button" class="key-btn action" onclick="POS.press('.')">.</button>
+                <button type="button" class="key-btn" onclick="POS.press('0')">0</button>
+                <button type="button" class="key-btn action" onclick="POS.backspace()">DEL</button>
               </div>
+            </div>
 
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">รายละเอียดธุรกรรมการออม</div>
+              </div>
               <div class="form-group">
-                <label class="form-label" for="posCategory">Savings Category</label>
-                <select class="form-control" id="posCategory">
-                  <option value="Daily Ladder">Daily Ladder</option>
-                  <option value="Extra Boost">Extra Boost</option>
-                  <option value="Income Surplus">Income Surplus</option>
-                  <option value="Bonus Savings">Bonus Savings</option>
-                  <option value="Coin Deposit">Coin Deposit</option>
+                <label class="form-label" for="posCategory">หมวดหมู่การออม</label>
+                <select id="posCategory" class="form-select">
+                  <option value="Daily Ladder Saving">Daily Ladder Saving</option>
+                  <option value="Bonus Deposit">Bonus Deposit</option>
+                  <option value="Catch-up Saving">Catch-up Saving</option>
+                  <option value="Milestone Boost">Milestone Boost</option>
                 </select>
               </div>
               <div class="form-group">
-                <label class="form-label" for="posDetail">Transaction Detail</label>
-                <input type="text" class="form-control" id="posDetail" placeholder="Daily target savings">
+                <label class="form-label" for="posDetail">รายละเอียดรายการ</label>
+                <input id="posDetail" type="text" class="form-input" placeholder="เช่น ออมประจำวันขั้นบันได">
               </div>
               <div class="form-group">
-                <label class="form-label" for="posNote">Note (Optional)</label>
-                <input type="text" class="form-control" id="posNote" placeholder="Additional remarks">
+                <label class="form-label" for="posNote">หมายเหตุ (ไม่บังคับ)</label>
+                <textarea id="posNote" rows="3" class="form-textarea" placeholder="บันทึกเพิ่มเติม"></textarea>
               </div>
-
-              <div style="display:flex; gap:10px;">
-                <button class="btn btn-primary" id="posConfirmBtn" style="flex:1; padding:14px;">Confirm Savings</button>
-                <button class="btn" id="posCancelBtn">Cancel</button>
+              <div style="display:flex; gap:10px; margin-top:16px;">
+                <button type="button" class="btn btn-primary" id="btnPosConfirm" style="flex:1;" onclick="POS.submit()">ยืนยันบันทึกเงินออม</button>
+                <button type="button" class="btn" onclick="POS.clear()">ยกเลิก</button>
               </div>
-            </div>
-
-            <div class="card">
-              <div class="card-header">
-                <div class="card-title">Digital Receipt</div>
-                <span class="badge" id="receiptStatusBadge">Ready</span>
-              </div>
-              <div class="receipt-box" id="posReceiptBox">
-                <div style="text-align:center; padding:24px 0; color:var(--text-muted);">
-                  Record a valid savings transaction to generate a verified digital receipt.
-                </div>
-              </div>
+              <p class="stat-sub" style="margin-top:12px;">ระบบใช้ Atomic Transaction ใน IndexedDB และป้องกันการกดบันทึกซ้ำอัตโนมัติ</p>
             </div>
           </div>
         </section>
 
-        <!-- ===============================================================
-             PAGE 03: SAVINGS LADDER
-             =============================================================== -->
-        <section id="page-ladder" class="page-section">
-          <div class="stage-grid" id="ladderStages"></div>
+        <!-- PAGE 03: SAVINGS LADDER -->
+        <section id="page-ladder" class="page">
+          <div class="grid grid-4" style="margin-bottom:14px;">
+            <div class="card">
+              <div class="stat-label">ยอดเป้าหมายรวม 365 วัน</div>
+              <div class="stat-value accent" id="ladderTotalCheck">1,000,000.00</div>
+              <div class="stat-sub">คำนวณด้วยหน่วยสตางค์ (Satang-Exact)</div>
+            </div>
+            <div class="card">
+              <div class="stat-label">วันเริ่มต้น (Day 1)</div>
+              <div class="stat-value">1.00 THB</div>
+              <div class="stat-sub">5 ระดับขั้นบันได</div>
+            </div>
+            <div class="card">
+              <div class="stat-label">ยอดเงินคงเหลือสู่เป้าหมาย</div>
+              <div class="stat-value" id="ladderRemaining">1,000,000.00</div>
+              <div class="stat-sub" id="ladderAvgRemaining">เฉลี่ยวันละ 2,739.73 THB</div>
+            </div>
+            <div class="card">
+              <div class="stat-label">จำนวนวันที่ผ่านเป้าหมาย</div>
+              <div class="stat-value" id="ladderCompletedDays">0 / 365</div>
+              <div class="stat-sub">แยกยอดเป้าหมายออกจากยอดเงินจริง</div>
+            </div>
+          </div>
 
-          <div class="card" style="margin-bottom:16px;">
+          <div class="card">
             <div class="card-header">
-              <div>
-                <div class="card-title">365-Day Savings Ladder Schedule</div>
-                <div class="card-subtitle">Day 1 = 1.00 THB | Sum of Days 1–365 = Exactly 1,000,000.00 THB (Integer Satang)</div>
-              </div>
-              <button class="btn btn-sm" id="recalcLadderBtn">Recalculate Flexible Plan</button>
+              <div class="card-title">ตาราง Savings Ladder 365 วัน</div>
+              <select id="ladderLevelFilter" class="form-select" style="width:auto;" onchange="LadderUI.render()">
+                <option value="ALL">ทุกระดับ (Day 1–365)</option>
+                <option value="BEGINNER">BEGINNER (Day 1–30)</option>
+                <option value="CONSISTENT SAVER">CONSISTENT SAVER (Day 31–90)</option>
+                <option value="SMART SAVER">SMART SAVER (Day 91–180)</option>
+                <option value="ADVANCED SAVER">ADVANCED SAVER (Day 181–270)</option>
+                <option value="MILLIONAIRE MASTER">MILLIONAIRE MASTER (Day 271–365)</option>
+              </select>
             </div>
-            <div id="flexiblePlanSummary" class="alert-banner info" style="display:none;"></div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
-              <button class="btn btn-sm" data-stage-filter="all">All 365 Days</button>
-              <button class="btn btn-sm" data-stage-filter="1">Stage 1 (1–30)</button>
-              <button class="btn btn-sm" data-stage-filter="2">Stage 2 (31–90)</button>
-              <button class="btn btn-sm" data-stage-filter="3">Stage 3 (91–180)</button>
-              <button class="btn btn-sm" data-stage-filter="4">Stage 4 (181–270)</button>
-              <button class="btn btn-sm" data-stage-filter="5">Stage 5 (271–365)</button>
-            </div>
-            <div class="table-wrap" style="max-height:460px; overflow-y:auto;">
+            <div class="table-wrap" style="max-height:520px; overflow-y:auto;">
               <table>
                 <thead>
                   <tr>
                     <th>Day</th>
-                    <th>Stage</th>
-                    <th>Daily Target (THB)</th>
-                    <th>Cumulative Target (THB)</th>
-                    <th>Actual Saved (THB)</th>
-                    <th>Status</th>
+                    <th>ระดับ</th>
+                    <th>เป้าหมายรายวัน</th>
+                    <th>เป้าหมายสะสม</th>
+                    <th>สถานะ</th>
                   </tr>
                 </thead>
                 <tbody id="ladderTableBody"></tbody>
@@ -1073,141 +1059,105 @@
           </div>
         </section>
 
-        <!-- ===============================================================
-             PAGE 04: MONTHLY MISSION
-             =============================================================== -->
-        <section id="page-mission" class="page-section">
-          <div class="grid-2" id="missionGrid" style="margin-bottom:16px;"></div>
+        <!-- PAGE 04: MONTHLY MISSION -->
+        <section id="page-mission" class="page">
+          <div class="grid grid-3" id="missionGrid"></div>
+        </section>
+
+        <!-- PAGE 05: SAVING RANK -->
+        <section id="page-rank" class="page">
+          <div class="card" style="margin-bottom:14px;">
+            <div class="grid grid-3">
+              <div>
+                <div class="stat-label">ระดับปัจจุบัน</div>
+                <div class="stat-value accent" id="rankCurrentName">STARTER SAVER</div>
+              </div>
+              <div>
+                <div class="stat-label">EXP สะสม</div>
+                <div class="stat-value" id="rankCurrentExp">0 EXP</div>
+              </div>
+              <div>
+                <div class="stat-label">หมายเหตุระบบ</div>
+                <div class="stat-sub" style="font-size:12px;">EXP และ Rank ไม่มีผลต่อยอดเงินออมจริงทุกกรณี</div>
+              </div>
+            </div>
+          </div>
+          <div class="grid grid-2" id="rankListGrid"></div>
+        </section>
+
+        <!-- PAGE 06: AUTOMATIC AI INSIGHT CENTER -->
+        <section id="page-assistant" class="page">
+          <div class="card" style="margin-bottom:14px;">
+            <div class="card-header">
+              <div class="card-title">AUTOMATIC AI INSIGHT CENTER</div>
+              <span class="badge success">LOCAL RULES ENGINE</span>
+            </div>
+            <p style="font-size:13px; color:var(--text-secondary);">
+              วิเคราะห์ข้อมูลภายในอุปกรณ์แบบอัตโนมัติ ไม่มีช่องพิมพ์ข้อความ ไม่มีปุ่มไมโครโฟน และไม่มีการส่งข้อมูลออกนอกอุปกรณ์
+            </p>
+          </div>
+          <div class="grid grid-2" id="aiInsightsGrid"></div>
+        </section>
+
+        <!-- PAGE 07: REPORT & ANALYTICS -->
+        <section id="page-reports" class="page">
+          <div class="card" style="margin-bottom:14px;">
+            <div class="card-header">
+              <div class="card-title">รายงานสรุปรายเดือน (Automatic Monthly Report)</div>
+              <button type="button" class="btn btn-sm btn-primary" onclick="Reports.generateCurrent(true)">อัปเดตรายงานเดือนปัจจุบัน</button>
+            </div>
+            <div id="reportSummaryGrid" class="grid grid-4"></div>
+          </div>
           <div class="card">
             <div class="card-header">
-              <div class="card-title">Mission History &amp; Verified Rewards</div>
-              <span class="badge">Duplicate Rewards Prevented</span>
+              <div class="card-title">ประวัติรายงานรายเดือน</div>
             </div>
             <div class="table-wrap">
               <table>
                 <thead>
                   <tr>
-                    <th>Month</th>
-                    <th>Mission</th>
-                    <th>EXP Awarded</th>
-                    <th>Completed At</th>
+                    <th>เดือน</th>
+                    <th>ยอดออมรวม</th>
+                    <th>เฉลี่ย/วัน</th>
+                    <th>จำนวนวันออม</th>
+                    <th>Rank</th>
+                    <th>EXP</th>
                   </tr>
                 </thead>
-                <tbody id="missionHistoryBody"></tbody>
+                <tbody id="reportHistoryBody"></tbody>
               </table>
             </div>
           </div>
         </section>
 
-        <!-- ===============================================================
-             PAGE 05: SAVING RANK
-             =============================================================== -->
-        <section id="page-rank" class="page-section">
-          <div class="card" style="margin-bottom:16px;">
-            <div class="card-header">
-              <div>
-                <div class="card-title">Current Membership Rank</div>
-                <div class="card-subtitle">Gamification points are strictly separated from actual savings money.</div>
-              </div>
-              <span class="badge success" id="rankBadge">STARTER SAVER</span>
-            </div>
-            <div class="grid-3">
-              <div>
-                <div class="stat-label">Total Verified EXP</div>
-                <div class="stat-value accent" id="rankTotalExp">0</div>
-              </div>
-              <div>
-                <div class="stat-label">Next Rank</div>
-                <div class="stat-value" id="rankNextName" style="font-size:20px;">BRONZE SAVER</div>
-              </div>
-              <div>
-                <div class="stat-label">EXP Remaining</div>
-                <div class="stat-value" id="rankExpRemaining" style="font-size:20px;">500</div>
-              </div>
-            </div>
-            <div class="progress-track" style="margin-top:14px;">
-              <div class="progress-fill" id="rankProgressBar"></div>
-            </div>
-          </div>
-
-          <div class="grid-2">
-            <div class="card">
-              <div class="card-header"><div class="card-title">Seven Membership Levels</div></div>
-              <div class="table-wrap">
-                <table>
-                  <thead><tr><th>Rank</th><th>EXP Threshold</th><th>Status</th></tr></thead>
-                  <tbody id="rankLevelsBody"></tbody>
-                </table>
-              </div>
-            </div>
-            <div class="card">
-              <div class="card-header"><div class="card-title">Digital Medals &amp; Achievements</div></div>
-              <div id="achievementsList"></div>
-            </div>
-          </div>
-        </section>
-
-        <!-- ===============================================================
-             PAGE 06: AI ASSISTANT (STRICTLY READ-ONLY, NO INPUT/MIC)
-             =============================================================== -->
-        <section id="page-assistant" class="page-section">
-          <div class="card" style="margin-bottom:16px;">
-            <div class="card-header">
-              <div>
-                <div class="card-title">Automatic Local AI Assistant</div>
-                <div class="card-subtitle">Read-only guidance powered strictly by local JavaScript rules and mathematical analysis.</div>
-              </div>
-              <button class="btn btn-primary btn-sm" id="ttsSpeakBtn">Play Speech Summary</button>
-            </div>
-            <div id="aiAssistantFeed" style="display:flex; flex-direction:column; gap:12px;"></div>
-          </div>
-        </section>
-
-        <!-- ===============================================================
-             PAGE 07: REPORT & ANALYTICS
-             =============================================================== -->
-        <section id="page-reports" class="page-section">
-          <div class="card" style="margin-bottom:16px;">
-            <div class="card-header">
-              <div>
-                <div class="card-title">Automatic Monthly Reports</div>
-                <div class="card-subtitle">Generated locally from verified IndexedDB transactions with unique Report IDs.</div>
-              </div>
-              <button class="btn btn-sm" id="generateReportBtn">Generate Current Month Report</button>
-            </div>
-            <div id="reportsList"></div>
-          </div>
-        </section>
-
-        <!-- ===============================================================
-             PAGE 08: SAVINGS HISTORY
-             =============================================================== -->
-        <section id="page-history" class="page-section">
+        <!-- PAGE 08: SAVINGS HISTORY -->
+        <section id="page-history" class="page">
           <div class="card">
             <div class="card-header">
-              <div class="card-title">Complete Transaction History</div>
-              <button class="btn btn-sm" id="exportCsvBtn">Export CSV</button>
+              <div class="card-title">ประวัติธุรกรรมการออม</div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-sm" onclick="Backup.exportCSV()">Export CSV</button>
+                <button type="button" class="btn btn-sm" onclick="Backup.exportJSON()">JSON Backup</button>
+              </div>
             </div>
-            <div class="grid-3" style="margin-bottom:14px;">
-              <input type="text" class="form-control" id="historySearch" placeholder="Search ID, category, detail, note">
-              <input type="date" class="form-control" id="historyDateFilter">
-              <select class="form-control" id="historyStatusFilter">
-                <option value="ALL">All Statuses</option>
-                <option value="ACTIVE">ACTIVE</option>
-                <option value="CANCELLED">CANCELLED</option>
+            <div class="grid grid-2" style="margin-bottom:12px;">
+              <input type="text" id="historySearch" class="form-input" placeholder="ค้นหา ID, รายละเอียด, หมวดหมู่..." oninput="HistoryUI.render()">
+              <select id="historyStatusFilter" class="form-select" onchange="HistoryUI.render()">
+                <option value="ALL">ทุกสถานะ</option>
+                <option value="ACTIVE">ACTIVE เท่านั้น</option>
+                <option value="CANCELLED">CANCELLED เท่านั้น</option>
               </select>
             </div>
             <div class="table-wrap">
               <table>
                 <thead>
                   <tr>
-                    <th>ID</th>
-                    <th>Date / Time</th>
-                    <th>Amount (THB)</th>
-                    <th>Category</th>
-                    <th>Detail</th>
-                    <th>Status</th>
-                    <th>Actions</th>
+                    <th>Transaction ID</th>
+                    <th>วันที่ / เวลา</th>
+                    <th>จำนวนเงิน</th>
+                    <th>หมวดหมู่</th>
+                    <th>สถานะ</th>
+                    <th>จัดการ</th>
                   </tr>
                 </thead>
                 <tbody id="historyTableBody"></tbody>
@@ -1216,71 +1166,55 @@
           </div>
         </section>
 
-        <!-- ===============================================================
-             PAGE 09: SETTINGS
-             =============================================================== -->
-        <section id="page-settings" class="page-section">
-          <div class="grid-2">
+        <!-- PAGE 09: SETTINGS -->
+        <section id="page-settings" class="page">
+          <div class="grid grid-2">
             <div class="card">
-              <div class="card-header"><div class="card-title">Main Themes (6 Options)</div></div>
+              <div class="card-header">
+                <div class="card-title">ธีมหลัก (6 Main Themes)</div>
+              </div>
+              <div class="theme-grid" id="themeSelector"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">Seasonal Static Display</div>
+              </div>
               <div class="form-group">
-                <label class="form-label" for="themeSelect">Active Theme</label>
-                <select class="form-control" id="themeSelect">
-                  <option value="midnight-aurora">Midnight Aurora (Black &amp; Emerald Green)</option>
-                  <option value="pure-silver">Pure Silver (White &amp; Silver)</option>
-                  <option value="electric-blue">Electric Blue</option>
-                  <option value="royal-violet">Royal Violet (Purple)</option>
-                  <option value="luxury-gold">Luxury Gold (Black &amp; Gold)</option>
-                  <option value="soft-mint">Soft Mint (Mint Green)</option>
+                <label class="form-label" for="seasonalModeSelect">โหมดตกแต่งตามฤดูกาล (ภาพนิ่งเท่านั้น)</label>
+                <select id="seasonalModeSelect" class="form-select" onchange="Settings.setSeasonalMode(this.value)">
+                  <option value="auto">Automatic Seasonal Mode (ตามเดือนปัจจุบัน)</option>
+                  <option value="none">ปิดการตกแต่ง</option>
+                  <option value="winter">Winter Mode (ธันวาคม - กุมภาพันธ์)</option>
+                  <option value="christmas">Christmas Mode (1 - 31 ธันวาคม)</option>
                 </select>
               </div>
+              <p class="stat-sub">องค์ประกอบทุกชิ้นเป็นภาพนิ่ง ไม่มี Snowfall Animation และไม่บดบังการใช้งาน POS</p>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">สำรองและกู้คืนข้อมูล (Backup & Restore)</div>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+                <button type="button" class="btn btn-primary" onclick="Backup.exportJSON()">ดาวน์โหลด JSON Backup</button>
+                <button type="button" class="btn" onclick="Backup.exportCSV()">ดาวน์โหลด CSV</button>
+              </div>
               <div class="form-group">
-                <label class="form-label" for="seasonalSelect">Seasonal Display Mode (Static Only)</label>
-                <select class="form-control" id="seasonalSelect">
-                  <option value="none">Disabled</option>
-                  <option value="auto">Automatic Seasonal Mode</option>
-                  <option value="winter">Winter Mode</option>
-                  <option value="christmas">Christmas Mode</option>
-                </select>
+                <label class="form-label" for="restoreFileInput">กู้คืนจากไฟล์ JSON Backup</label>
+                <input id="restoreFileInput" type="file" accept=".json" class="form-input" onchange="Backup.importJSON(this)">
               </div>
             </div>
 
             <div class="card">
-              <div class="card-header"><div class="card-title">Goal &amp; Ladder Start Date</div></div>
-              <div class="form-group">
-                <label class="form-label" for="goalStartDate">Day 1 Start Date</label>
-                <input type="date" class="form-control" id="goalStartDate">
+              <div class="card-header">
+                <div class="card-title">ตรวจสอบความสมบูรณ์ข้อมูล (Integrity Check)</div>
               </div>
-              <button class="btn btn-primary btn-sm" id="saveStartDateBtn">Save Start Date</button>
-            </div>
-
-            <div class="card">
-              <div class="card-header"><div class="card-title">Notification Settings</div></div>
-              <p class="card-subtitle" style="margin-bottom:10px;">In-app notifications are always active and stored in IndexedDB.</p>
-              <button class="btn btn-sm" id="requestBrowserNotifBtn">Enable Browser Notifications</button>
-              <div id="notifPermissionStatus" class="stat-meta"></div>
-            </div>
-
-            <div class="card">
-              <div class="card-header"><div class="card-title">Data Security &amp; Backup</div></div>
-              <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
-                <button class="btn btn-primary btn-sm" id="backupJsonBtn">Download JSON Backup</button>
-                <label class="btn btn-sm" style="cursor:pointer;">
-                  Restore JSON Backup
-                  <input type="file" id="restoreJsonInput" accept=".json" style="display:none;">
-                </label>
-              </div>
-              <button class="btn btn-sm" id="integrityCheckBtn">Run Database Integrity Check</button>
-              <div id="integrityResult" class="stat-meta"></div>
-            </div>
-          </div>
-
-          <div class="card" style="margin-top:16px;">
-            <div class="card-header"><div class="card-title">System Information</div></div>
-            <div class="grid-3">
-              <div><span class="stat-label">Storage Engine</span><div style="font-weight:700;">IndexedDB (Local Only)</div></div>
-              <div><span class="stat-label">External API Connections</span><div style="font-weight:700; color:var(--accent);">None (0)</div></div>
-              <div><span class="stat-label">Operating Timezone</span><div style="font-weight:700;">Thailand Time (UTC+7)</div></div>
+              <p style="font-size:13px; color:var(--text-secondary); margin-bottom:12px;">
+                ตรวจสอบยอดรวมฐานข้อมูล IndexedDB, ผลรวมขั้นบันได 365 วัน และการตั้งค่าตารางปิดทำการคริสต์มาส
+              </p>
+              <button type="button" class="btn btn-primary" onclick="App.runIntegrityCheck(true)">ตรวจสอบระบบทันที</button>
+              <div id="integrityResultText" class="stat-sub" style="margin-top:10px;"></div>
             </div>
           </div>
         </section>
@@ -1288,1161 +1222,935 @@
     </div>
   </div>
 
-  <!-- NOTIFICATION CENTER MODAL -->
-  <div class="modal-overlay" id="notifModal">
-    <div class="modal-box">
-      <div class="card-header">
-        <div class="card-title">Notification Center</div>
-        <button class="btn btn-sm" id="notifMarkAllReadBtn">Mark All Read</button>
+  <!-- MOBILE BOTTOM NAVIGATION -->
+  <nav class="bottom-nav" id="bottomNav"></nav>
+
+  <!-- DIGITAL RECEIPT / EDIT / NOTIFICATION MODAL -->
+  <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-title">
+        <span id="modalTitle">รายละเอียด</span>
+        <button type="button" class="btn btn-sm" onclick="UI.closeModal()">ปิด</button>
       </div>
-      <div id="notifList" style="display:flex; flex-direction:column; gap:8px; margin-bottom:14px;"></div>
-      <button class="btn" id="notifCloseBtn" style="width:100%;">Close</button>
+      <div id="modalBody"></div>
     </div>
   </div>
-
-  <!-- EDIT TRANSACTION MODAL -->
-  <div class="modal-overlay" id="editTxModal">
-    <div class="modal-box">
-      <div class="card-header"><div class="card-title">Edit Transaction</div></div>
-      <input type="hidden" id="editTxId">
-      <div class="form-group">
-        <label class="form-label">Amount (THB)</label>
-        <input type="number" step="0.01" min="0.01" class="form-control" id="editTxAmount">
-      </div>
-      <div class="form-group">
-        <label class="form-label">Category</label>
-        <select class="form-control" id="editTxCategory">
-          <option value="Daily Ladder">Daily Ladder</option>
-          <option value="Extra Boost">Extra Boost</option>
-          <option value="Income Surplus">Income Surplus</option>
-          <option value="Bonus Savings">Bonus Savings</option>
-          <option value="Coin Deposit">Coin Deposit</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label class="form-label">Detail</label>
-        <input type="text" class="form-control" id="editTxDetail">
-      </div>
-      <div class="form-group">
-        <label class="form-label">Note</label>
-        <input type="text" class="form-control" id="editTxNote">
-      </div>
-      <div style="display:flex; gap:10px;">
-        <button class="btn btn-primary" id="saveEditTxBtn" style="flex:1;">Save Changes</button>
-        <button class="btn" id="closeEditTxBtn">Cancel</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="toast-box" id="toastBox"></div>
 
   <script>
     (function () {
-      "use strict";
+      'use strict';
 
-      /* ===================================================================
+      /* =====================================================================
          CONSTANTS & CONFIGURATION
-         =================================================================== */
-      const DB_NAME = "AutomaticSavingsMillionaireDB";
+         ===================================================================== */
+      const DB_NAME = 'AutomaticSavingsMillionaireDB';
       const DB_VERSION = 1;
-      const TARGET_TOTAL_SATANG = 100000000; // 1,000,000.00 THB in satang
+      const GOAL_SATANG = 100000000; // 1,000,000.00 THB exact in satang
       const TOTAL_DAYS = 365;
-      const STORES = [
-        "savings_transactions",
-        "savings_goals",
-        "savings_plans",
-        "daily_progress",
-        "monthly_missions",
-        "mission_history",
-        "user_rank",
-        "achievement",
-        "monthly_reports",
-        "ai_insights",
-        "notifications",
-        "app_settings",
-        "audit_logs",
-        "backup_history"
+      const TIMEZONE = 'Asia/Bangkok';
+
+      const NAV_ITEMS = [
+        { id: 'dashboard', label: 'Dashboard', sub: 'ภาพรวมบัญชีเงินออมหลัก', icon: '<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>' },
+        { id: 'pos', label: 'Saving POS', sub: 'บันทึกเงินออมอย่างรวดเร็ว', icon: '<rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="10" y2="10"/><line x1="14" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="10" y2="14"/><line x1="14" y1="14" x2="16" y2="14"/>' },
+        { id: 'ladder', label: 'Savings Ladder', sub: 'แผนการออม 365 วัน สู่ 1,000,000 บาท', icon: '<path d="M18 20V10M12 20V4M6 20v-6"/>' },
+        { id: 'mission', label: 'Monthly Mission', sub: 'ภารกิจประจำเดือนและรางวัล EXP', icon: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>' },
+        { id: 'rank', label: 'Saving Rank', sub: 'ระดับวินัยการออม 7 ระดับ', icon: '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>' },
+        { id: 'assistant', label: 'AI Insight', sub: 'ศูนย์วิเคราะห์และคำแนะนำอัตโนมัติ', icon: '<path d="M12 2a7 7 0 0 0-7 7c0 2.38 1.19 4.47 3 5.74V17a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-2.26c1.81-1.27 3-3.36 3-5.74a7 7 0 0 0-7-7z"/>' },
+        { id: 'reports', label: 'Reports', sub: 'รายงานและวิเคราะห์รายเดือน', icon: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>' },
+        { id: 'history', label: 'History', sub: 'ประวัติธุรกรรมและใบเสร็จดิจิทัล', icon: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>' },
+        { id: 'settings', label: 'Settings', sub: 'ตั้งค่าธีม สำรองข้อมูล และตรวจสอบระบบ', icon: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>' }
+      ];
+
+      const THEMES = [
+        { id: 'midnight-aurora', name: 'MIDNIGHT AURORA', color: '#10b981' },
+        { id: 'pure-silver', name: 'PURE SILVER', color: '#cbd5e1' },
+        { id: 'electric-blue', name: 'ELECTRIC BLUE', color: '#3b82f6' },
+        { id: 'royal-violet', name: 'ROYAL VIOLET', color: '#a855f7' },
+        { id: 'luxury-gold', name: 'LUXURY GOLD', color: '#d4af37' },
+        { id: 'soft-mint', name: 'SOFT MINT', color: '#059669' }
       ];
 
       const RANKS = [
-        { name: "STARTER SAVER", minExp: 0 },
-        { name: "BRONZE SAVER", minExp: 500 },
-        { name: "SILVER SAVER", minExp: 1500 },
-        { name: "GOLD SAVER", minExp: 3500 },
-        { name: "PLATINUM SAVER", minExp: 7000 },
-        { name: "DIAMOND SAVER", minExp: 12000 },
-        { name: "MILLIONAIRE MASTER", minExp: 20000 }
+        { name: 'STARTER SAVER', minExp: 0, req: 'เริ่มต้นบันทึกเงินออมรายการแรก' },
+        { name: 'BRONZE SAVER', minExp: 300, req: 'สะสม 300 EXP' },
+        { name: 'SILVER SAVER', minExp: 900, req: 'สะสม 900 EXP' },
+        { name: 'GOLD SAVER', minExp: 2000, req: 'สะสม 2,000 EXP' },
+        { name: 'PLATINUM SAVER', minExp: 4000, req: 'สะสม 4,000 EXP' },
+        { name: 'DIAMOND SAVER', minExp: 7500, req: 'สะสม 7,500 EXP' },
+        { name: 'MILLIONAIRE MASTER', minExp: 12000, req: 'สะสม 12,000 EXP' }
       ];
 
-      const STAGES = [
-        { id: 1, name: "BEGINNER", start: 1, end: 30 },
-        { id: 2, name: "CONSISTENT SAVER", start: 31, end: 90 },
-        { id: 3, name: "SMART SAVER", start: 91, end: 180 },
-        { id: 4, name: "ADVANCED SAVER", start: 181, end: 270 },
-        { id: 5, name: "MILLIONAIRE MASTER", start: 271, end: 365 }
-      ];
-
-      let db = null;
-      let isSubmitting = false;
-      let currentPosInput = "0";
-      let currentStageFilter = "all";
-      let operatingState = { restricted: false, mode: "NORMAL" };
-
-      /* ===================================================================
-         UTILITY FUNCTIONS
-         =================================================================== */
+      /* =====================================================================
+         UTILITY HELPERS
+         ===================================================================== */
       function formatTHB(satang) {
-        const val = Number(satang || 0) / 100;
-        return val.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " THB";
+        const val = (Number(satang || 0) / 100);
+        return val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       }
 
-      function formatSatangPlain(satang) {
-        return (Number(satang || 0) / 100).toFixed(2);
-      }
-
-      function getThailandNow() {
+      function getBangkokNowParts() {
         const now = new Date();
-        const utc = now.getTime() + now.getTimezoneOffset() * 60000;
-        return new Date(utc + 7 * 3600000);
-      }
-
-      function formatDateISO(dateObj) {
-        const y = dateObj.getFullYear();
-        const m = String(dateObj.getMonth() + 1).padStart(2, "0");
-        const d = String(dateObj.getDate()).padStart(2, "0");
-        return `${y}-${m}-${d}`;
-      }
-
-      function formatTimeHMS(dateObj) {
-        return [
-          String(dateObj.getHours()).padStart(2, "0"),
-          String(dateObj.getMinutes()).padStart(2, "0"),
-          String(dateObj.getSeconds()).padStart(2, "0")
-        ].join(":");
-      }
-
-      function generateId(prefix) {
-        const rnd = (window.crypto && crypto.getRandomValues)
-          ? Array.from(crypto.getRandomValues(new Uint8Array(4))).map(b => b.toString(16).padStart(2, "0")).join("")
-          : Math.random().toString(36).slice(2, 10);
-        return `${prefix}-${Date.now()}-${rnd.toUpperCase()}`;
-      }
-
-      function showToast(msg, type = "info") {
-        const box = document.getElementById("toastBox");
-        const el = document.createElement("div");
-        el.className = "toast-item" + (type === "error" ? " error" : "");
-        el.textContent = msg;
-        box.appendChild(el);
-        setTimeout(() => { el.remove(); }, 3500);
-      }
-
-      /* ===================================================================
-         INDEXEDDB WRAPPER
-         =================================================================== */
-      function openDatabase() {
-        return new Promise((resolve, reject) => {
-          const req = indexedDB.open(DB_NAME, DB_VERSION);
-          req.onupgradeneeded = function (e) {
-            const idb = e.target.result;
-            STORES.forEach(name => {
-              if (!idb.objectStoreNames.contains(name)) {
-                const keyPath = name === "app_settings" ? "key"
-                  : name === "savings_plans" ? "day"
-                  : name === "monthly_reports" ? "reportId"
-                  : name === "daily_progress" ? "date"
-                  : "id";
-                idb.createObjectStore(name, { keyPath });
-              }
-            });
-          };
-          req.onsuccess = function (e) {
-            db = e.target.result;
-            resolve(db);
-          };
-          req.onerror = function () { reject(req.error); };
+        const fmt = new Intl.DateTimeFormat('en-CA', {
+          timeZone: TIMEZONE,
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: false
         });
+        const parts = {};
+        fmt.formatToParts(now).forEach(p => { if (p.type !== 'literal') parts[p.type] = p.value; });
+        const dateStr = `${parts.year}-${parts.month}-${parts.day}`;
+        const timeStr = `${parts.hour}:${parts.minute}:${parts.second}`;
+        const monthKey = `${parts.year}-${parts.month}`;
+        const minutesOfDay = parseInt(parts.hour, 10) * 60 + parseInt(parts.minute, 10);
+        return { now, dateStr, timeStr, monthKey, year: Number(parts.year), month: Number(parts.month), day: Number(parts.day), hour: Number(parts.hour), minute: Number(parts.minute), minutesOfDay };
       }
 
-      function dbGetAll(storeName) {
-        return new Promise((resolve, reject) => {
-          const tx = db.transaction(storeName, "readonly");
-          const req = tx.objectStore(storeName).getAll();
-          req.onsuccess = () => resolve(req.result || []);
-          req.onerror = () => reject(req.error);
-        });
+      function generateTxId() {
+        const b = getBangkokNowParts();
+        const rand = Math.random().toString(36).substring(2, 7).toUpperCase();
+        return `ASM-${b.dateStr.replace(/-/g, '')}-${b.timeStr.replace(/:/g, '')}-${rand}`;
       }
 
-      function dbGet(storeName, key) {
-        return new Promise((resolve, reject) => {
-          const tx = db.transaction(storeName, "readonly");
-          const req = tx.objectStore(storeName).get(key);
-          req.onsuccess = () => resolve(req.result);
-          req.onerror = () => reject(req.error);
-        });
-      }
+      /* =====================================================================
+         SAVINGS LADDER ENGINE (EXACT 1,000,000.00 THB IN SATANG, DAY 1 = 1 THB)
+         ===================================================================== */
+      const LadderEngine = {
+        plan: [],
+        init() {
+          // Exact arithmetic progression in satang:
+          // Day 1 = 100 satang (1.00 THB)
+          // sum(a1 + d*i, i=0..364) = 365 * 100 + d * (365 * 364 / 2) = 100,000,000
+          const n = TOTAL_DAYS;
+          const a1 = 100;
+          const sumI = (n * (n - 1)) / 2; // 66430
+          const remaining = GOAL_SATANG - (n * a1); // 99,963,500
+          const d = Math.floor(remaining / sumI); // 1504
+          const used = n * a1 + d * sumI;
+          const extra = GOAL_SATANG - used; // exact remainder added to final day
 
-      function dbPut(storeName, record) {
-        return new Promise((resolve, reject) => {
-          const tx = db.transaction(storeName, "readwrite");
-          tx.objectStore(storeName).put(record);
-          tx.oncomplete = () => resolve(true);
-          tx.onerror = () => reject(tx.error);
-        });
-      }
-
-      async function addAuditLog(action, details) {
-        await dbPut("audit_logs", {
-          id: generateId("AUD"),
-          action,
-          details,
-          createdAt: new Date().toISOString()
-        });
-      }
-
-      /* ===================================================================
-         EXACT 365-DAY LADDER GENERATOR (INTEGER SATANG)
-         Day 1 = 100 satang (1.00 THB)
-         Sum(Day 1..365) = EXACTLY 100,000,000 satang (1,000,000.00 THB)
-         =================================================================== */
-      function buildExact365DayPlan() {
-        const plan = [];
-        const day1 = 100; // 1.00 THB in satang
-        const remainingSatang = TARGET_TOTAL_SATANG - (TOTAL_DAYS * day1);
-        const weightSum = (364 * 365) / 2; // sum of 1..364 = 66,430
-        let runningCumulative = 0;
-
-        for (let day = 1; day <= TOTAL_DAYS; day++) {
-          let targetSatang = day1;
-          if (day > 1) {
-            const w = day - 1;
-            targetSatang = day1 + Math.floor((remainingSatang * w) / weightSum);
+          let cumulative = 0;
+          this.plan = [];
+          for (let day = 1; day <= n; day++) {
+            let amountSatang = a1 + d * (day - 1);
+            if (day === n) amountSatang += extra;
+            cumulative += amountSatang;
+            let level = 'BEGINNER';
+            if (day >= 31 && day <= 90) level = 'CONSISTENT SAVER';
+            else if (day >= 91 && day <= 180) level = 'SMART SAVER';
+            else if (day >= 181 && day <= 270) level = 'ADVANCED SAVER';
+            else if (day >= 271) level = 'MILLIONAIRE MASTER';
+            this.plan.push({ day, level, targetSatang: amountSatang, cumulativeSatang: cumulative });
           }
-          plan.push({ day, targetSatang });
+        },
+        getTotalTargetSatang() {
+          return this.plan.reduce((acc, row) => acc + row.targetSatang, 0);
+        },
+        getTodayTargetSatang(completedDaysCount) {
+          const idx = Math.min(Math.max(completedDaysCount, 0), TOTAL_DAYS - 1);
+          return this.plan[idx].targetSatang;
         }
+      };
 
-        // Exact remainder reconciliation on Day 365
-        const sumSoFar = plan.reduce((acc, item) => acc + item.targetSatang, 0);
-        const diff = TARGET_TOTAL_SATANG - sumSoFar;
-        plan[TOTAL_DAYS - 1].targetSatang += diff;
-
-        // Compute cumulative & stage
-        for (let i = 0; i < plan.length; i++) {
-          runningCumulative += plan[i].targetSatang;
-          const stage = STAGES.find(s => plan[i].day >= s.start && plan[i].day <= s.end);
-          plan[i].cumulativeSatang = runningCumulative;
-          plan[i].stageId = stage ? stage.id : 5;
-          plan[i].stageName = stage ? stage.name : "MILLIONAIRE MASTER";
-        }
-
-        return plan;
-      }
-
-      async function ensureLadderPlan() {
-        const existing = await dbGetAll("savings_plans");
-        const validSum = existing.length === 365 &&
-          existing.reduce((s, x) => s + x.targetSatang, 0) === TARGET_TOTAL_SATANG;
-
-        if (!validSum) {
-          const plan = buildExact365DayPlan();
-          const tx = db.transaction("savings_plans", "readwrite");
-          const store = tx.objectStore("savings_plans");
-          plan.forEach(item => store.put(item));
-          await new Promise((res, rej) => { tx.oncomplete = res; tx.onerror = rej; });
-        }
-      }
-
-      async function getSetting(key, fallback) {
-        const item = await dbGet("app_settings", key);
-        return item ? item.value : fallback;
-      }
-
-      async function setSetting(key, value) {
-        await dbPut("app_settings", { key, value, updatedAt: new Date().toISOString() });
-      }
-
-      /* ===================================================================
-         THEME & SEASONAL ENGINE
-         =================================================================== */
-      async function applyThemeAndSeasonal() {
-        const theme = await getSetting("theme", "midnight-aurora");
-        const seasonal = await getSetting("seasonal", "none");
-        document.documentElement.setAttribute("data-theme", theme);
-        document.getElementById("themeSelect").value = theme;
-        document.getElementById("seasonalSelect").value = seasonal;
-
-        let activeSeasonal = seasonal;
-        if (seasonal === "auto") {
-          const nowTh = getThailandNow();
-          const m = nowTh.getMonth() + 1;
-          const d = nowTh.getDate();
-          if (m === 12 && d >= 15 && d <= 26) activeSeasonal = "christmas";
-          else if (m === 12 || m === 1 || m === 2) activeSeasonal = "winter";
-          else activeSeasonal = "none";
-        }
-        document.documentElement.setAttribute("data-seasonal", activeSeasonal);
-      }
-
-      /* ===================================================================
-         SPECIAL CHRISTMAS OPERATING SCHEDULE (UTC+7 THAILAND TIME)
-         Dec 25, 2026:
-         - 11:55 AM reminder
-         - 12:00 PM to 11:59 PM restricted mode
-         - Dec 26, 2026 12:01 AM normal reopening
-         =================================================================== */
-      async function checkOperatingSchedule() {
-        const nowTh = getThailandNow();
-        const y = nowTh.getFullYear();
-        const m = nowTh.getMonth() + 1;
-        const d = nowTh.getDate();
-        const h = nowTh.getHours();
-        const min = nowTh.getMinutes();
-
-        const isDec25_2026 = (y === 2026 && m === 12 && d === 25);
-        const totalMinutes = h * 60 + min;
-
-        const banner = document.getElementById("christmasScheduleBanner");
-        const pill = document.getElementById("operatingStatusPill");
-        const posLocked = document.getElementById("posLockedBanner");
-        const confirmBtn = document.getElementById("posConfirmBtn");
-
-        if (isDec25_2026) {
-          banner.style.display = "block";
-          if (totalMinutes >= 715 && totalMinutes < 720) {
-            await createNotificationOnce(
-              "XMAS-2026-REMINDER",
-              "Christmas Closure Reminder",
-              "System will temporarily close in 5 minutes (12:00 PM) and reopen on Dec 26, 2026 at 12:01 AM.",
-              "HIGH"
-            );
-          }
-          if (totalMinutes >= 720 && totalMinutes <= 1439) {
-            operatingState = { restricted: true, mode: "RESTRICTED" };
-            pill.textContent = "OPERATING: RESTRICTED";
-            pill.classList.add("closed");
-            posLocked.style.display = "block";
-            confirmBtn.disabled = true;
-            return;
-          }
-        } else {
-          banner.style.display = "none";
-        }
-
-        operatingState = { restricted: false, mode: "NORMAL" };
-        pill.textContent = "OPERATING: NORMAL";
-        pill.classList.remove("closed");
-        posLocked.style.display = "none";
-        confirmBtn.disabled = false;
-      }
-
-      /* ===================================================================
-         NOTIFICATION ENGINE
-         =================================================================== */
-      async function createNotificationOnce(id, title, message, priority = "NORMAL") {
-        const existing = await dbGet("notifications", id);
-        if (existing) return;
-        const record = {
-          id,
-          title,
-          message,
-          priority,
-          read: false,
-          createdAt: new Date().toISOString()
-        };
-        await dbPut("notifications", record);
-        if ("Notification" in window && Notification.permission === "granted") {
-          try { new Notification(title, { body: message }); } catch (_) {}
-        }
-      }
-
-      async function renderNotifications() {
-        const items = (await dbGetAll("notifications")).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
-        const unread = items.filter(i => !i.read).length;
-        const badge = document.getElementById("notifBadge");
-        badge.textContent = unread;
-        badge.style.display = unread > 0 ? "flex" : "none";
-
-        const list = document.getElementById("notifList");
-        if (!items.length) {
-          list.innerHTML = `<div style="color:var(--text-muted); font-size:13px;">No notifications yet.</div>`;
-          return;
-        }
-        list.innerHTML = items.map(n => `
-          <div style="padding:10px; border:1px solid var(--border-color); border-radius:8px; background:${n.read ? 'transparent' : 'var(--accent-soft)'};">
-            <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:700;">
-              <span>${n.title}</span>
-              <span class="badge">${n.priority}</span>
-            </div>
-            <div style="font-size:12px; color:var(--text-secondary); margin-top:4px;">${n.message}</div>
-          </div>
-        `).join("");
-      }
-
-      /* ===================================================================
-         ANALYTICS & GAMIFICATION ENGINES
-         =================================================================== */
-      async function computeState() {
-        const allTx = await dbGetAll("savings_transactions");
-        const activeTx = allTx.filter(t => t.status === "ACTIVE");
-        const plan = (await dbGetAll("savings_plans")).sort((a, b) => a.day - b.day);
-        const startDateStr = await getSetting("startDate", formatDateISO(getThailandNow()));
-        const startDate = new Date(startDateStr + "T00:00:00");
-        const today = getThailandNow();
-        const todayStr = formatDateISO(today);
-
-        const diffDays = Math.floor((new Date(todayStr + "T00:00:00") - startDate) / 86400000) + 1;
-        const currentDayNum = Math.min(Math.max(diffDays, 1), TOTAL_DAYS);
-        const todayPlan = plan[currentDayNum - 1] || { targetSatang: 100, stageId: 1, stageName: "BEGINNER", day: 1 };
-
-        const totalBalanceSatang = activeTx.reduce((s, t) => s + t.amountSatang, 0);
-        const remainingSatang = Math.max(0, TARGET_TOTAL_SATANG - totalBalanceSatang);
-        const remainingDays = Math.max(1, TOTAL_DAYS - currentDayNum + 1);
-        const requiredDailyAvgSatang = Math.ceil(remainingSatang / remainingDays);
-
-        const byDate = {};
-        activeTx.forEach(t => {
-          byDate[t.date] = (byDate[t.date] || 0) + t.amountSatang;
-        });
-
-        const todayActualSatang = byDate[todayStr] || 0;
-        const activeDaysCount = Object.keys(byDate).length;
-
-        // Current month stats
-        const curMonth = todayStr.slice(0, 7);
-        const monthTx = activeTx.filter(t => t.date.startsWith(curMonth));
-        const monthDates = new Set(monthTx.map(t => t.date));
-        const monthTotalSatang = monthTx.reduce((s, t) => s + t.amountSatang, 0);
-
-        // Missions & EXP (strictly separate from real savings)
-        const missions = [
-          { id: "M-DAILY", name: "DAILY SAVER", desc: "Save at least once today", exp: 50, done: todayActualSatang > 0, progress: `${todayActualSatang > 0 ? 1 : 0}/1 day` },
-          { id: "M-7DAYS", name: "7 DAYS CHALLENGE", desc: "Save on 7 days this month", exp: 200, done: monthDates.size >= 7, progress: `${Math.min(monthDates.size, 7)}/7 days` },
-          { id: "M-15DAYS", name: "15 DAYS CHALLENGE", desc: "Save on 15 days this month", exp: 500, done: monthDates.size >= 15, progress: `${Math.min(monthDates.size, 15)}/15 days` },
-          { id: "M-MONTHLY", name: "MONTHLY SAVING TARGET", desc: "Save 10,000 THB in current month", exp: 750, done: monthTotalSatang >= 1000000, progress: `${formatSatangPlain(monthTotalSatang)}/10000.00` },
-          { id: "M-BOOSTER", name: "SAVING BOOSTER", desc: "Record an Extra Boost transaction", exp: 150, done: monthTx.some(t => t.category === "Extra Boost"), progress: monthTx.some(t => t.category === "Extra Boost") ? "1/1" : "0/1" },
-          { id: "M-PERFECT", name: "PERFECT MONTH", desc: "Save on 28+ days in current month", exp: 1500, done: monthDates.size >= 28, progress: `${Math.min(monthDates.size, 28)}/28 days` }
-        ];
-
-        // Award mission history once per month per mission
-        for (const m of missions) {
-          if (m.done) {
-            const mhId = `MH-${curMonth}-${m.id}`;
-            const exists = await dbGet("mission_history", mhId);
-            if (!exists) {
-              await dbPut("mission_history", {
-                id: mhId,
-                month: curMonth,
-                missionName: m.name,
-                exp: m.exp,
-                completedAt: new Date().toISOString()
+      /* =====================================================================
+         INDEXEDDB DATABASE LAYER
+         ===================================================================== */
+      const DB = {
+        instance: null,
+        open() {
+          return new Promise((resolve, reject) => {
+            const req = indexedDB.open(DB_NAME, DB_VERSION);
+            req.onupgradeneeded = (e) => {
+              const db = e.target.result;
+              const stores = [
+                'savings_transactions', 'savings_goals', 'savings_plans',
+                'daily_progress', 'monthly_missions', 'mission_history',
+                'user_rank', 'achievement', 'monthly_reports', 'ai_insights',
+                'notifications', 'app_settings', 'audit_logs', 'backup_history'
+              ];
+              stores.forEach(name => {
+                if (!db.objectStoreNames.contains(name)) {
+                  const keyPath = (name === 'app_settings' || name === 'monthly_reports') ? 'id' : 'id';
+                  db.createObjectStore(name, { keyPath });
+                }
               });
-            }
-          }
-        }
-
-        const missionHistory = await dbGetAll("mission_history");
-        const missionExp = missionHistory.reduce((s, h) => s + (h.exp || 0), 0);
-        const txExp = activeTx.length * 25;
-        const totalExp = txExp + missionExp;
-
-        let currentRank = RANKS[0];
-        let nextRank = RANKS[1] || RANKS[0];
-        for (let i = 0; i < RANKS.length; i++) {
-          if (totalExp >= RANKS[i].minExp) {
-            currentRank = RANKS[i];
-            nextRank = RANKS[i + 1] || RANKS[i];
-          }
-        }
-
-        return {
-          allTx,
-          activeTx,
-          plan,
-          byDate,
-          todayStr,
-          startDateStr,
-          currentDayNum,
-          todayPlan,
-          todayActualSatang,
-          totalBalanceSatang,
-          remainingSatang,
-          remainingDays,
-          requiredDailyAvgSatang,
-          activeDaysCount,
-          missions,
-          missionHistory,
-          totalExp,
-          currentRank,
-          nextRank,
-          curMonth,
-          monthTotalSatang,
-          monthDaysCount: monthDates.size
-        };
-      }
-
-      /* ===================================================================
-         RENDERERS FOR ALL 9 PAGES
-         =================================================================== */
-      function renderGraph(byDate) {
-        const container = document.getElementById("dashGraphContainer");
-        const dates = Object.keys(byDate).sort().slice(-14);
-        if (!dates.length) {
-          container.innerHTML = `<div style="display:flex; align-items:center; justify-content:center; height:100%; color:var(--text-muted); font-size:13px;">No savings data yet. Record your first transaction in Saving POS.</div>`;
-          return;
-        }
-        const values = dates.map(d => byDate[d]);
-        const maxVal = Math.max(...values, 100);
-        const w = 520, h = 180, pad = 26;
-        const barW = Math.max(12, Math.floor((w - pad * 2) / dates.length) - 6);
-
-        const bars = dates.map((d, idx) => {
-          const val = byDate[d];
-          const bh = Math.max(4, Math.round((val / maxVal) * (h - pad * 2)));
-          const x = pad + idx * ((w - pad * 2) / dates.length);
-          const y = h - pad - bh;
-          return `
-            <rect x="${x}" y="${y}" width="${barW}" height="${bh}" rx="4" fill="var(--accent)"/>
-            <text x="${x + barW / 2}" y="${h - 8}" text-anchor="middle" fill="var(--text-muted)" font-size="9">${d.slice(5)}</text>
-          `;
-        }).join("");
-
-        container.innerHTML = `<svg viewBox="0 0 ${w} ${h}" style="width:100%; height:100%;">${bars}</svg>`;
-      }
-
-      function buildAiMessages(state) {
-        const pct = ((state.totalBalanceSatang / TARGET_TOTAL_SATANG) * 100).toFixed(2);
-        const msgs = [
-          {
-            title: "Greeting & Current Savings Status",
-            body: `Welcome back. You are on Day ${state.currentDayNum} of 365 (${state.todayPlan.stageName}). Your verified actual savings balance is ${formatTHB(state.totalBalanceSatang)} (${pct}% of your 1,000,000.00 THB goal).`
-          },
-          {
-            title: "Daily Target Assessment",
-            body: state.todayActualSatang >= state.todayPlan.targetSatang
-              ? `Today's target of ${formatTHB(state.todayPlan.targetSatang)} has been achieved with ${formatTHB(state.todayActualSatang)} recorded.`
-              : `Today's target is ${formatTHB(state.todayPlan.targetSatang)}. You have saved ${formatTHB(state.todayActualSatang)} so far. Recording ${formatTHB(state.todayPlan.targetSatang - state.todayActualSatang)} more completes today's ladder step.`
-          },
-          {
-            title: "Pace & Flexible Plan Analysis",
-            body: `With ${state.remainingDays} days remaining and ${formatTHB(state.remainingSatang)} left to reach 1,000,000.00 THB, the required average daily savings is ${formatTHB(state.requiredDailyAvgSatang)}.`
-          },
-          {
-            title: "Mission Recommendation",
-            body: (() => {
-              const pending = state.missions.find(m => !m.done);
-              return pending
-                ? `Recommended focus: ${pending.name} — ${pending.desc} (Reward: ${pending.exp} EXP). Current progress: ${pending.progress}.`
-                : `All monthly missions are complete. Maintain your consistency to protect your streak.`;
-            })()
-          }
-        ];
-        return msgs;
-      }
-
-      async function renderAll() {
-        await checkOperatingSchedule();
-        const state = await computeState();
-
-        // PAGE 01: DASHBOARD
-        const pct = (state.totalBalanceSatang / TARGET_TOTAL_SATANG) * 100;
-        document.getElementById("dashBalance").textContent = formatTHB(state.totalBalanceSatang);
-        document.getElementById("dashRemaining").textContent = "Remaining: " + formatTHB(state.remainingSatang);
-        document.getElementById("dashTodayTarget").textContent = formatTHB(state.todayPlan.targetSatang);
-        document.getElementById("dashTodayActual").textContent = "Saved today: " + formatTHB(state.todayActualSatang);
-        document.getElementById("dashRank").textContent = state.currentRank.name;
-        document.getElementById("dashExp").textContent = `${state.totalExp} EXP (Gamification only)`;
-        document.getElementById("dashDayStatus").textContent = `Day ${state.currentDayNum} of 365 — Stage ${state.todayPlan.stageId}: ${state.todayPlan.stageName}`;
-        document.getElementById("dashPct").textContent = pct.toFixed(2) + "%";
-        document.getElementById("dashProgressBar").style.width = Math.min(100, pct) + "%";
-        document.getElementById("dashRequiredAvg").textContent = formatTHB(state.requiredDailyAvgSatang);
-        document.getElementById("dashSavingDays").textContent = `${state.activeDaysCount} Days`;
-
-        renderGraph(state.byDate);
-
-        const aiMsgs = buildAiMessages(state);
-        document.getElementById("dashAiInsight").innerHTML = aiMsgs[1].body + " " + aiMsgs[2].body;
-        document.getElementById("dashActiveMissions").innerHTML = state.missions.slice(0, 3).map(m => `
-          <div style="display:flex; justify-content:space-between; font-size:12px; padding:5px 0; border-bottom:1px solid var(--border-color);">
-            <span>${m.name}</span>
-            <span class="${m.done ? 'badge success' : 'badge'}">${m.done ? 'COMPLETED' : m.progress}</span>
-          </div>
-        `).join("");
-
-        // PAGE 03: LADDER
-        document.getElementById("ladderStages").innerHTML = STAGES.map(s => {
-          const isActive = state.currentDayNum >= s.start && state.currentDayNum <= s.end;
-          const isDone = state.currentDayNum > s.end;
-          return `
-            <div class="stage-card ${isActive ? 'active' : ''}">
-              <div style="font-size:11px; color:var(--text-muted);">STAGE ${s.id}</div>
-              <div style="font-size:12px; font-weight:700; margin:2px 0;">${s.name}</div>
-              <div style="font-size:11px;">Days ${s.start}–${s.end}</div>
-              <div style="margin-top:6px;"><span class="badge ${isDone ? 'success' : isActive ? 'warning' : ''}">${isDone ? 'COMPLETED' : isActive ? 'CURRENT' : 'LOCKED'}</span></div>
-            </div>
-          `;
-        }).join("");
-
-        const filteredPlan = currentStageFilter === "all"
-          ? state.plan
-          : state.plan.filter(p => String(p.stageId) === String(currentStageFilter));
-
-        const startDate = new Date(state.startDateStr + "T00:00:00");
-        document.getElementById("ladderTableBody").innerHTML = filteredPlan.map(p => {
-          const d = new Date(startDate);
-          d.setDate(d.getDate() + p.day - 1);
-          const ds = formatDateISO(d);
-          const actual = state.byDate[ds] || 0;
-          const statusBadge = actual >= p.targetSatang
-            ? `<span class="badge success">ACHIEVED</span>`
-            : p.day === state.currentDayNum
-              ? `<span class="badge warning">TODAY</span>`
-              : `<span class="badge">PENDING</span>`;
-          return `
-            <tr>
-              <td>Day ${p.day} <span style="color:var(--text-muted); font-size:11px;">(${ds})</span></td>
-              <td>${p.stageName}</td>
-              <td>${formatTHB(p.targetSatang)}</td>
-              <td>${formatTHB(p.cumulativeSatang)}</td>
-              <td>${formatTHB(actual)}</td>
-              <td>${statusBadge}</td>
-            </tr>
-          `;
-        }).join("");
-
-        // PAGE 04: MISSIONS
-        document.getElementById("missionGrid").innerHTML = state.missions.map(m => `
-          <div class="card">
-            <div class="card-header">
-              <div class="card-title">${m.name}</div>
-              <span class="badge ${m.done ? 'success' : ''}">${m.done ? 'COMPLETED' : 'ACTIVE'}</span>
-            </div>
-            <div class="card-subtitle">${m.desc}</div>
-            <div style="display:flex; justify-content:space-between; margin-top:12px; font-size:12px; font-weight:600;">
-              <span>Progress: ${m.progress}</span>
-              <span style="color:var(--accent);">+${m.exp} EXP</span>
-            </div>
-          </div>
-        `).join("");
-
-        document.getElementById("missionHistoryBody").innerHTML = state.missionHistory.length
-          ? state.missionHistory.map(h => `
-            <tr>
-              <td>${h.month}</td>
-              <td>${h.missionName}</td>
-              <td>+${h.exp} EXP</td>
-              <td>${h.completedAt.slice(0, 10)}</td>
-            </tr>`).join("")
-          : `<tr><td colspan="4" style="color:var(--text-muted);">No completed missions recorded yet.</td></tr>`;
-
-        // PAGE 05: RANK
-        document.getElementById("rankBadge").textContent = state.currentRank.name;
-        document.getElementById("rankTotalExp").textContent = state.totalExp;
-        document.getElementById("rankNextName").textContent = state.nextRank.name;
-        const expRem = Math.max(0, state.nextRank.minExp - state.totalExp);
-        document.getElementById("rankExpRemaining").textContent = expRem;
-        const span = Math.max(1, state.nextRank.minExp - state.currentRank.minExp);
-        const rPct = state.currentRank.name === state.nextRank.name ? 100 : Math.min(100, ((state.totalExp - state.currentRank.minExp) / span) * 100);
-        document.getElementById("rankProgressBar").style.width = rPct + "%";
-
-        document.getElementById("rankLevelsBody").innerHTML = RANKS.map(r => `
-          <tr>
-            <td><strong>${r.name}</strong></td>
-            <td>${r.minExp.toLocaleString()} EXP</td>
-            <td><span class="badge ${state.totalExp >= r.minExp ? 'success' : ''}">${state.totalExp >= r.minExp ? 'UNLOCKED' : 'LOCKED'}</span></td>
-          </tr>
-        `).join("");
-
-        document.getElementById("achievementsList").innerHTML = [
-          { title: "First Baht Saved", ok: state.totalBalanceSatang >= 100 },
-          { title: "7 Active Saving Days", ok: state.activeDaysCount >= 7 },
-          { title: "10,000 THB Milestone", ok: state.totalBalanceSatang >= 1000000 },
-          { title: "100,000 THB Milestone", ok: state.totalBalanceSatang >= 10000000 },
-          { title: "1,000,000 THB Millionaire", ok: state.totalBalanceSatang >= TARGET_TOTAL_SATANG }
-        ].map(a => `
-          <div style="display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid var(--border-color); font-size:13px;">
-            <span>${a.title}</span>
-            <span class="badge ${a.ok ? 'success' : ''}">${a.ok ? 'EARNED' : 'LOCKED'}</span>
-          </div>
-        `).join("");
-
-        // PAGE 06: AI ASSISTANT (Read-only)
-        document.getElementById("aiAssistantFeed").innerHTML = aiMsgs.map(m => `
-          <div style="padding:14px; border:1px solid var(--border-color); border-radius:10px; background:var(--bg-elevated);">
-            <div style="font-size:13px; font-weight:700; color:var(--accent); margin-bottom:4px;">${m.title}</div>
-            <div style="font-size:13px; color:var(--text-primary); line-height:1.6;">${m.body}</div>
-          </div>
-        `).join("");
-
-        // PAGE 07: REPORTS
-        await renderReports(state);
-
-        // PAGE 08: HISTORY
-        renderHistoryTable(state.allTx);
-
-        // PAGE 09: SETTINGS
-        document.getElementById("goalStartDate").value = state.startDateStr;
-        const permEl = document.getElementById("notifPermissionStatus");
-        if ("Notification" in window) {
-          permEl.textContent = `Browser Notification Permission: ${Notification.permission.toUpperCase()}`;
-        } else {
-          permEl.textContent = "Browser Notification API not supported on this device. In-app alerts remain active.";
-        }
-
-        await renderNotifications();
-      }
-
-      async function renderReports(state) {
-        const reports = (await dbGetAll("monthly_reports")).sort((a, b) => b.month.localeCompare(a.month));
-        const el = document.getElementById("reportsList");
-        if (!reports.length) {
-          el.innerHTML = `<div style="color:var(--text-muted); font-size:13px;">No monthly reports generated yet. Click "Generate Current Month Report" to create one.</div>`;
-          return;
-        }
-        el.innerHTML = reports.map(r => `
-          <div style="padding:14px; border:1px solid var(--border-color); border-radius:10px; margin-bottom:10px; background:var(--bg-elevated);">
-            <div style="display:flex; justify-content:space-between; font-weight:700; margin-bottom:6px;">
-              <span>Monthly Report: ${r.month}</span>
-              <span class="badge">${r.reportId}</span>
-            </div>
-            <div class="grid-4" style="font-size:12px;">
-              <div><span class="stat-label">Total Saved</span><div>${formatTHB(r.totalSatang)}</div></div>
-              <div><span class="stat-label">Avg Daily</span><div>${formatTHB(r.avgDailySatang)}</div></div>
-              <div><span class="stat-label">Saving Days</span><div>${r.savingDays} Days</div></div>
-              <div><span class="stat-label">Rank / EXP</span><div>${r.rank} (${r.exp} EXP)</div></div>
-            </div>
-          </div>
-        `).join("");
-      }
-
-      function renderHistoryTable(allTx) {
-        const q = (document.getElementById("historySearch").value || "").trim().toLowerCase();
-        const dateF = document.getElementById("historyDateFilter").value;
-        const statusF = document.getElementById("historyStatusFilter").value;
-
-        const filtered = allTx
-          .slice()
-          .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
-          .filter(t => {
-            if (statusF !== "ALL" && t.status !== statusF) return false;
-            if (dateF && t.date !== dateF) return false;
-            if (q) {
-              const hay = `${t.id} ${t.category} ${t.detail} ${t.note}`.toLowerCase();
-              if (!hay.includes(q)) return false;
-            }
-            return true;
+            };
+            req.onsuccess = (e) => {
+              this.instance = e.target.result;
+              resolve(this.instance);
+            };
+            req.onerror = () => reject(req.error || new Error('IndexedDB open failed'));
           });
-
-        const tbody = document.getElementById("historyTableBody");
-        if (!filtered.length) {
-          tbody.innerHTML = `<tr><td colspan="7" style="color:var(--text-muted);">No matching transactions found.</td></tr>`;
-          return;
+        },
+        getAll(storeName) {
+          return new Promise((resolve, reject) => {
+            const tx = this.instance.transaction(storeName, 'readonly');
+            const req = tx.objectStore(storeName).getAll();
+            req.onsuccess = () => resolve(req.result || []);
+            req.onerror = () => reject(req.error);
+          });
+        },
+        put(storeName, value) {
+          return new Promise((resolve, reject) => {
+            const tx = this.instance.transaction(storeName, 'readwrite');
+            const req = tx.objectStore(storeName).put(value);
+            req.onsuccess = () => resolve(value);
+            req.onerror = () => reject(req.error);
+          });
+        },
+        get(storeName, key) {
+          return new Promise((resolve, reject) => {
+            const tx = this.instance.transaction(storeName, 'readonly');
+            const req = tx.objectStore(storeName).get(key);
+            req.onsuccess = () => resolve(req.result || null);
+            req.onerror = () => reject(req.error);
+          });
         }
-        tbody.innerHTML = filtered.map(t => `
-          <tr>
-            <td style="font-family:monospace; font-size:11px;">${t.id}</td>
-            <td>${t.date} ${t.time}</td>
-            <td><strong>${formatTHB(t.amountSatang)}</strong></td>
-            <td>${t.category}</td>
-            <td>${t.detail || "-"}</td>
-            <td><span class="badge ${t.status === 'ACTIVE' ? 'success' : 'danger'}">${t.status}</span></td>
-            <td>
-              <button class="btn btn-sm" onclick="window.__editTx('${t.id}')" ${t.status !== 'ACTIVE' || operatingState.restricted ? 'disabled' : ''}>Edit</button>
-              <button class="btn btn-sm btn-danger" onclick="window.__cancelTx('${t.id}')" ${t.status !== 'ACTIVE' || operatingState.restricted ? 'disabled' : ''}>Cancel</button>
-            </td>
-          </tr>
-        `).join("");
-      }
-
-      /* ===================================================================
-         POS TRANSACTION PROCESSING
-         =================================================================== */
-      function updatePosDisplay() {
-        document.getElementById("posAmountDisplay").textContent = currentPosInput;
-      }
-
-      function renderReceipt(tx) {
-        document.getElementById("receiptStatusBadge").textContent = "Verified";
-        document.getElementById("receiptStatusBadge").className = "badge success";
-        document.getElementById("posReceiptBox").innerHTML = `
-          <div style="text-align:center; font-weight:700; margin-bottom:10px;">AUTOMATIC SAVINGS MILLIONAIRE<br>OFFICIAL DIGITAL RECEIPT</div>
-          <div class="receipt-row"><span>Receipt ID</span><span>${tx.id}</span></div>
-          <div class="receipt-row"><span>Date</span><span>${tx.date}</span></div>
-          <div class="receipt-row"><span>Time</span><span>${tx.time}</span></div>
-          <div class="receipt-row"><span>Category</span><span>${tx.category}</span></div>
-          <div class="receipt-row"><span>Detail</span><span>${tx.detail || "-"}</span></div>
-          <div class="receipt-row"><span>Status</span><span>${tx.status}</span></div>
-          <div class="receipt-row" style="font-weight:700; font-size:14px; color:var(--accent); border:none; margin-top:6px;">
-            <span>AMOUNT SAVED</span><span>${formatTHB(tx.amountSatang)}</span>
-          </div>
-        `;
-      }
-
-      async function confirmPosTransaction() {
-        if (isSubmitting) return;
-        await checkOperatingSchedule();
-        if (operatingState.restricted) {
-          showToast("POS is temporarily closed during Christmas Day restricted hours.", "error");
-          return;
-        }
-
-        const parsed = parseFloat(currentPosInput);
-        if (!isFinite(parsed) || parsed <= 0) {
-          showToast("Please enter a valid savings amount greater than 0.", "error");
-          return;
-        }
-
-        const amountSatang = Math.round(parsed * 100);
-        const category = document.getElementById("posCategory").value;
-        const detail = document.getElementById("posDetail").value.trim() || "Daily target savings";
-        const note = document.getElementById("posNote").value.trim();
-        const nowTh = getThailandNow();
-        const dateStr = formatDateISO(nowTh);
-        const timeStr = formatTimeHMS(nowTh);
-
-        // Duplicate prevention (same amount & detail within 10 seconds)
-        const allTx = await dbGetAll("savings_transactions");
-        const nowMs = Date.now();
-        const isDup = allTx.some(t =>
-          t.status === "ACTIVE" &&
-          t.amountSatang === amountSatang &&
-          t.detail === detail &&
-          (nowMs - new Date(t.createdAt).getTime()) < 10000
-        );
-        if (isDup) {
-          showToast("Duplicate transaction detected and prevented.", "error");
-          return;
-        }
-
-        isSubmitting = true;
-        const btn = document.getElementById("posConfirmBtn");
-        btn.disabled = true;
-
-        try {
-          const txRecord = {
-            id: generateId("TXN"),
-            date: dateStr,
-            time: timeStr,
-            amountSatang,
-            category,
-            detail,
-            note,
-            createdAt: new Date().toISOString(),
-            updatedAt: new Date().toISOString(),
-            status: "ACTIVE",
-            editHistory: []
-          };
-
-          await dbPut("savings_transactions", txRecord);
-          await addAuditLog("CREATE_TRANSACTION", `Recorded ${formatTHB(amountSatang)} (${txRecord.id})`);
-
-          currentPosInput = "0";
-          updatePosDisplay();
-          document.getElementById("posDetail").value = "";
-          document.getElementById("posNote").value = "";
-          renderReceipt(txRecord);
-          showToast(`Saved ${formatTHB(amountSatang)} successfully.`);
-          await renderAll();
-        } catch (err) {
-          showToast("Database error while saving transaction.", "error");
-        } finally {
-          isSubmitting = false;
-          if (!operatingState.restricted) btn.disabled = false;
-        }
-      }
-
-      /* Global edit/cancel handlers for table buttons */
-      window.__editTx = async function (id) {
-        if (operatingState.restricted) return;
-        const tx = await dbGet("savings_transactions", id);
-        if (!tx) return;
-        document.getElementById("editTxId").value = tx.id;
-        document.getElementById("editTxAmount").value = formatSatangPlain(tx.amountSatang);
-        document.getElementById("editTxCategory").value = tx.category;
-        document.getElementById("editTxDetail").value = tx.detail;
-        document.getElementById("editTxNote").value = tx.note;
-        document.getElementById("editTxModal").classList.add("open");
       };
 
-      window.__cancelTx = async function (id) {
-        if (operatingState.restricted) return;
-        const tx = await dbGet("savings_transactions", id);
-        if (!tx || tx.status !== "ACTIVE") return;
-        tx.status = "CANCELLED";
-        tx.updatedAt = new Date().toISOString();
-        await dbPut("savings_transactions", tx);
-        await addAuditLog("CANCEL_TRANSACTION", `Cancelled ${id}`);
-        showToast(`Transaction ${id} cancelled.`);
-        await renderAll();
+      /* =====================================================================
+         APPLICATION STATE & SYSTEM SCHEDULE (CHRISTMAS CLOSURE 2026)
+         ===================================================================== */
+      const State = {
+        transactions: [],
+        notifications: [],
+        reports: [],
+        settings: { theme: 'midnight-aurora', seasonalMode: 'auto' },
+        isClosed: false,
+        activePage: 'dashboard',
+        lastTxSignature: '',
+        lastTxTime: 0
       };
 
-      /* ===================================================================
-         NAVIGATION & EVENT BINDING
-         =================================================================== */
-      function switchPage(pageId) {
-        document.querySelectorAll(".page-section").forEach(s => s.classList.remove("active"));
-        document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
-        const target = document.getElementById("page-" + pageId);
-        if (target) target.classList.add("active");
-        const btn = document.querySelector(`.nav-btn[data-page="${pageId}"]`);
-        if (btn) {
-          btn.classList.add("active");
-          document.getElementById("pageTitle").textContent = btn.textContent.trim();
+      const SystemSchedule = {
+        evaluate() {
+          const b = getBangkokNowParts();
+          // Official Closure: 25 Dec 2026 (2569) 12:00 - 23:59 Asia/Bangkok
+          // Reopening: 26 Dec 2026 00:01 onwards
+          const isChristmas2026 = (b.year === 2026 && b.month === 12 && b.day === 25);
+          const isPreCloseWarning = isChristmas2026 && b.minutesOfDay >= (11 * 60 + 55) && b.minutesOfDay < (12 * 60);
+          const isClosedNow = isChristmas2026 && b.minutesOfDay >= (12 * 60) && b.minutesOfDay <= (23 * 60 + 59);
+
+          State.isClosed = isClosedNow;
+
+          const pill = document.getElementById('systemStatusPill');
+          const label = document.getElementById('systemStatusLabel');
+          const banner = document.getElementById('closureBanner');
+          const bannerTitle = document.getElementById('closureBannerTitle');
+          const bannerBody = document.getElementById('closureBannerBody');
+          const posBtn = document.getElementById('btnPosConfirm');
+          const posBadge = document.getElementById('posStatusBadge');
+
+          if (isClosedNow) {
+            pill.className = 'status-pill closed';
+            label.textContent = 'SYSTEM CLOSED (CHRISTMAS)';
+            banner.className = 'system-banner show';
+            bannerTitle.textContent = 'ประกาศปิดทำการชั่วคราว — วันคริสต์มาส 25 ธันวาคม 2569';
+            bannerBody.textContent = 'ระบบปิดรับการบันทึกธุรกรรม POS ชั่วคราว เวลา 12:00 น. ถึง 23:59 น. และจะเปิดทำการอีกครั้งวันที่ 26 ธันวาคม 2569 เวลา 00:01 น. ข้อมูลทั้งหมดปลอดภัยใน IndexedDB และยังเปิดดูยอดออม/ประวัติได้ตามปกติ';
+            if (posBtn) posBtn.disabled = true;
+            if (posBadge) { posBadge.textContent = 'CLOSED'; posBadge.className = 'badge danger'; }
+            Notifications.pushOnce('CLOSURE_2026_12_25_START', 'HIGH', 'เริ่มปิดทำการชั่วคราว (12:00 น.) วันที่ 25 ธันวาคม 2569 ระบบปิดรับธุรกรรม POS ชั่วคราว');
+          } else if (isPreCloseWarning) {
+            pill.className = 'status-pill open';
+            label.textContent = 'CLOSING SOON (12:00)';
+            banner.className = 'system-banner warning show';
+            bannerTitle.textContent = 'แจ้งเตือนก่อนปิดทำการ 5 นาที (11:55 น.)';
+            bannerBody.textContent = 'ระบบจะปิดรับการบันทึกธุรกรรม POS ชั่วคราวเวลา 12:00 น. วันที่ 25 ธันวาคม 2569 และเปิดทำการอีกครั้งวันที่ 26 ธันวาคม 2569 เวลา 00:01 น.';
+            if (posBtn) posBtn.disabled = false;
+            if (posBadge) { posBadge.textContent = 'READY'; posBadge.className = 'badge warning'; }
+            Notifications.pushOnce('CLOSURE_2026_12_25_WARN', 'HIGH', 'แจ้งเตือนล่วงหน้า: ระบบจะปิดทำการชั่วคราวในเวลา 12:00 น. วันที่ 25 ธันวาคม 2569');
+          } else {
+            pill.className = 'status-pill open';
+            label.textContent = 'SYSTEM OPEN';
+            banner.className = 'system-banner';
+            if (posBtn) posBtn.disabled = false;
+            if (posBadge) { posBadge.textContent = 'READY'; posBadge.className = 'badge success'; }
+            if (b.year === 2026 && b.month === 12 && b.day >= 26) {
+              Notifications.pushOnce('REOPEN_2026_12_26', 'HIGH', 'ระบบเปิดทำการตามปกติแล้ว (26 ธันวาคม 2569 ตั้งแต่เวลา 00:01 น.)');
+            }
+          }
+
+          document.getElementById('bkkClockText').textContent = `BKK ${b.dateStr} ${b.timeStr}`;
         }
-        document.getElementById("sidebar").classList.remove("open");
-      }
+      };
 
-      function bindEvents() {
-        document.querySelectorAll(".nav-btn").forEach(btn => {
-          btn.addEventListener("click", () => switchPage(btn.dataset.page));
-        });
+      /* =====================================================================
+         NOTIFICATION ENGINE (NO DUPLICATES, UNIQUE ID)
+         ===================================================================== */
+      const Notifications = {
+        async pushOnce(id, priority, message) {
+          const exists = State.notifications.some(n => n.id === id);
+          if (exists) return;
+          const b = getBangkokNowParts();
+          const item = { id, priority, message, date: b.dateStr, time: b.timeStr, read: false };
+          State.notifications.unshift(item);
+          await DB.put('notifications', item);
+          this.updateBadge();
+        },
+        updateBadge() {
+          const unread = State.notifications.filter(n => !n.read).length;
+          document.getElementById('notifBadge').textContent = String(unread);
+        },
+        openCenter() {
+          const html = State.notifications.length === 0
+            ? '<p class="stat-sub">ยังไม่มีรายการแจ้งเตือน</p>'
+            : State.notifications.slice(0, 20).map(n => `
+                <div style="padding:10px; border:1px solid var(--border); border-radius:10px; margin-bottom:8px; background:var(--surface-2);">
+                  <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+                    <span class="badge ${n.priority === 'HIGH' ? 'danger' : n.priority === 'MEDIUM' ? 'warning' : 'success'}">${n.priority}</span>
+                    <span class="stat-sub" style="margin:0;">${n.date} ${n.time}</span>
+                  </div>
+                  <div style="font-size:13px;">${n.message}</div>
+                </div>
+              `).join('');
+          UI.openModal('Notification Center', html);
+          State.notifications.forEach(n => { n.read = true; DB.put('notifications', n); });
+          this.updateBadge();
+        }
+      };
 
-        document.getElementById("mobileMenuBtn").addEventListener("click", () => {
-          document.getElementById("sidebar").classList.toggle("open");
-        });
+      /* =====================================================================
+         SAVINGS, MISSION & RANK CALCULATIONS
+         ===================================================================== */
+      const Engine = {
+        getActiveTx() {
+          return State.transactions.filter(t => t.status === 'ACTIVE');
+        },
+        getTotalSavedSatang() {
+          return this.getActiveTx().reduce((sum, t) => sum + Number(t.amountSatang || 0), 0);
+        },
+        getTodaySavedSatang() {
+          const today = getBangkokNowParts().dateStr;
+          return this.getActiveTx().filter(t => t.date === today).reduce((sum, t) => sum + Number(t.amountSatang || 0), 0);
+        },
+        getUniqueSavingDays() {
+          const set = new Set(this.getActiveTx().map(t => t.date));
+          return set.size;
+        },
+        getCompletedLadderDays() {
+          const total = this.getTotalSavedSatang();
+          let count = 0;
+          for (const row of LadderEngine.plan) {
+            if (total >= row.cumulativeSatang) count++;
+            else break;
+          }
+          return count;
+        },
+        getExp() {
+          const active = this.getActiveTx();
+          const days = this.getUniqueSavingDays();
+          return active.length * 50 + days * 100;
+        },
+        getRank(exp) {
+          let current = RANKS[0];
+          for (const r of RANKS) {
+            if (exp >= r.minExp) current = r;
+          }
+          return current;
+        },
+        getMissions() {
+          const activeCount = this.getActiveTx().length;
+          const days = this.getUniqueSavingDays();
+          const b = getBangkokNowParts();
+          const monthSaved = this.getActiveTx()
+            .filter(t => t.date.startsWith(b.monthKey))
+            .reduce((s, t) => s + t.amountSatang, 0);
+          return [
+            { title: 'DAILY SAVER', desc: 'บันทึกเงินออมอย่างน้อย 1 รายการในเดือนนี้', progress: Math.min(activeCount, 1), target: 1, exp: 100 },
+            { title: '7 DAYS CHALLENGE', desc: 'ออมเงินต่อเนื่องครบ 7 วัน', progress: Math.min(days, 7), target: 7, exp: 350 },
+            { title: '15 DAYS CHALLENGE', desc: 'ออมเงินครบ 15 วัน', progress: Math.min(days, 15), target: 15, exp: 750 },
+            { title: 'MONTHLY SAVING TARGET', desc: 'ออมสะสมเดือนนี้ครบ 10,000 บาท', progress: Math.min(Math.floor(monthSaved / 100), 10000), target: 10000, exp: 1000 },
+            { title: 'SAVING BOOSTER', desc: 'บันทึกธุรกรรมการออมครบ 10 รายการ', progress: Math.min(activeCount, 10), target: 10, exp: 500 },
+            { title: 'PERFECT MONTH', desc: 'ออมเงินครบ 30 วัน', progress: Math.min(days, 30), target: 30, exp: 2000 }
+          ];
+        }
+      };
 
-        document.getElementById("quickPosBtn").addEventListener("click", () => switchPage("pos"));
-
-        // POS Keypad
-        document.querySelectorAll("#posKeypad .key-btn").forEach(btn => {
-          btn.addEventListener("click", () => {
-            const k = btn.dataset.key;
-            if (k === "back") {
-              currentPosInput = currentPosInput.length > 1 ? currentPosInput.slice(0, -1) : "0";
-            } else if (k === ".") {
-              if (!currentPosInput.includes(".")) currentPosInput += ".";
-            } else {
-              if (currentPosInput === "0") currentPosInput = k;
-              else if (currentPosInput.includes(".") && currentPosInput.split(".")[1].length >= 2) return;
-              else if (currentPosInput.length < 10) currentPosInput += k;
+      /* =====================================================================
+         POS SAVING CONTROLLER
+         ===================================================================== */
+      const POS = {
+        raw: '0',
+        isSubmitting: false,
+        updateDisplay() {
+          const num = parseFloat(this.raw || '0');
+          document.getElementById('posAmountDisplay').textContent = isNaN(num) ? '0.00' : num.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        },
+        press(ch) {
+          if (ch === '.') {
+            if (this.raw.includes('.')) return;
+            this.raw += '.';
+          } else {
+            if (this.raw === '0') this.raw = ch;
+            else {
+              const parts = this.raw.split('.');
+              if (parts[1] && parts[1].length >= 2) return;
+              if (this.raw.length >= 10) return;
+              this.raw += ch;
             }
-            updatePosDisplay();
-          });
-        });
-
-        document.querySelectorAll("[data-quick]").forEach(btn => {
-          btn.addEventListener("click", async () => {
-            const val = btn.dataset.quick;
-            if (val === "target") {
-              const st = await computeState();
-              currentPosInput = formatSatangPlain(st.todayPlan.targetSatang);
-            } else {
-              const cur = parseFloat(currentPosInput) || 0;
-              currentPosInput = String(Number((cur + parseFloat(val)).toFixed(2)));
-            }
-            updatePosDisplay();
-          });
-        });
-
-        document.getElementById("posClearBtn").addEventListener("click", () => {
-          currentPosInput = "0";
-          updatePosDisplay();
-        });
-        document.getElementById("posCancelBtn").addEventListener("click", () => {
-          currentPosInput = "0";
-          updatePosDisplay();
-          switchPage("dashboard");
-        });
-        document.getElementById("posConfirmBtn").addEventListener("click", confirmPosTransaction);
-
-        // Ladder stage filters
-        document.querySelectorAll("[data-stage-filter]").forEach(btn => {
-          btn.addEventListener("click", async () => {
-            currentStageFilter = btn.dataset.stageFilter;
-            await renderAll();
-          });
-        });
-
-        document.getElementById("recalcLadderBtn").addEventListener("click", async () => {
-          const st = await computeState();
-          const box = document.getElementById("flexiblePlanSummary");
-          box.style.display = "block";
-          box.innerHTML = `<strong>Revised Flexible Schedule:</strong> With ${st.remainingDays} days remaining and ${formatTHB(st.remainingSatang)} left to reach 1,000,000.00 THB, your adjusted daily average target is <strong>${formatTHB(st.requiredDailyAvgSatang)}</strong>. All historical records remain unchanged.`;
-        });
-
-        // AI TTS
-        document.getElementById("ttsSpeakBtn").addEventListener("click", async () => {
-          if (!("speechSynthesis" in window)) {
-            showToast("Text-to-Speech is not supported on this browser.", "error");
+          }
+          this.updateDisplay();
+        },
+        backspace() {
+          this.raw = this.raw.length > 1 ? this.raw.slice(0, -1) : '0';
+          this.updateDisplay();
+        },
+        clear() {
+          this.raw = '0';
+          document.getElementById('posDetail').value = '';
+          document.getElementById('posNote').value = '';
+          this.updateDisplay();
+        },
+        addQuick(baht) {
+          const cur = parseFloat(this.raw || '0') || 0;
+          this.raw = (cur + baht).toFixed(2).replace(/\.00$/, '');
+          this.updateDisplay();
+        },
+        setTodayTarget() {
+          const completed = Engine.getCompletedLadderDays();
+          const satang = LadderEngine.getTodayTargetSatang(completed);
+          this.raw = (satang / 100).toFixed(2);
+          this.updateDisplay();
+        },
+        async submit() {
+          if (this.isSubmitting) return;
+          SystemSchedule.evaluate();
+          if (State.isClosed) {
+            UI.toast('ระบบปิดรับการบันทึกธุรกรรมชั่วคราว (Christmas Closure)', true);
             return;
           }
-          const st = await computeState();
-          const text = buildAiMessages(st).map(m => m.title + ". " + m.body).join(" ");
-          window.speechSynthesis.cancel();
-          const utt = new SpeechSynthesisUtterance(text);
-          window.speechSynthesis.speak(utt);
-        });
-
-        // Generate Monthly Report
-        document.getElementById("generateReportBtn").addEventListener("click", async () => {
-          const st = await computeState();
-          const reportId = `RPT-${st.curMonth}`;
-          await dbPut("monthly_reports", {
-            reportId,
-            month: st.curMonth,
-            totalSatang: st.monthTotalSatang,
-            savingDays: st.monthDaysCount,
-            avgDailySatang: st.monthDaysCount ? Math.round(st.monthTotalSatang / st.monthDaysCount) : 0,
-            rank: st.currentRank.name,
-            exp: st.totalExp,
-            generatedAt: new Date().toISOString()
-          });
-          showToast(`Monthly report ${reportId} generated.`);
-          await renderAll();
-        });
-
-        // History filters & CSV export
-        ["historySearch", "historyDateFilter", "historyStatusFilter"].forEach(id => {
-          document.getElementById(id).addEventListener("input", async () => {
-            const allTx = await dbGetAll("savings_transactions");
-            renderHistoryTable(allTx);
-          });
-        });
-
-        document.getElementById("exportCsvBtn").addEventListener("click", async () => {
-          const allTx = await dbGetAll("savings_transactions");
-          const rows = [["ID", "Date", "Time", "Amount_THB", "Category", "Detail", "Note", "Status"]];
-          allTx.forEach(t => {
-            rows.push([t.id, t.date, t.time, formatSatangPlain(t.amountSatang), t.category, t.detail, t.note, t.status]);
-          });
-          const csv = rows.map(r => r.map(c => `"${String(c || "").replace(/"/g, '""')}"`).join(",")).join("\n");
-          const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-          const a = document.createElement("a");
-          a.href = URL.createObjectURL(blob);
-          a.download = `savings-history-${formatDateISO(getThailandNow())}.csv`;
-          a.click();
-          showToast("CSV exported.");
-        });
-
-        // Settings
-        document.getElementById("themeSelect").addEventListener("change", async (e) => {
-          await setSetting("theme", e.target.value);
-          await applyThemeAndSeasonal();
-        });
-        document.getElementById("seasonalSelect").addEventListener("change", async (e) => {
-          await setSetting("seasonal", e.target.value);
-          await applyThemeAndSeasonal();
-        });
-        document.getElementById("saveStartDateBtn").addEventListener("click", async () => {
-          const val = document.getElementById("goalStartDate").value;
-          if (!val) return;
-          await setSetting("startDate", val);
-          showToast("Start date updated.");
-          await renderAll();
-        });
-        document.getElementById("requestBrowserNotifBtn").addEventListener("click", async () => {
-          if (!("Notification" in window)) return;
-          await Notification.requestPermission();
-          await renderAll();
-        });
-
-        // JSON Backup & Restore
-        document.getElementById("backupJsonBtn").addEventListener("click", async () => {
-          const backup = { exportedAt: new Date().toISOString(), data: {} };
-          for (const store of STORES) {
-            backup.data[store] = await dbGetAll(store);
+          const amountBaht = parseFloat(this.raw || '0');
+          if (isNaN(amountBaht) || amountBaht <= 0) {
+            UI.toast('กรุณาระบุจำนวนเงินออมที่มากกว่า 0.00 บาท', true);
+            return;
           }
-          const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" });
-          const a = document.createElement("a");
-          a.href = URL.createObjectURL(blob);
-          a.download = `automatic-savings-backup-${formatDateISO(getThailandNow())}.json`;
-          a.click();
-          await dbPut("backup_history", { id: generateId("BKP"), createdAt: new Date().toISOString() });
-          showToast("JSON backup downloaded.");
-        });
+          const amountSatang = Math.round(amountBaht * 100);
+          const category = document.getElementById('posCategory').value;
+          const detail = document.getElementById('posDetail').value.trim() || 'บันทึกเงินออมประจำวัน';
+          const note = document.getElementById('posNote').value.trim();
 
-        document.getElementById("restoreJsonInput").addEventListener("change", async (e) => {
-          const file = e.target.files[0];
+          // Duplicate prevention within 5 seconds for exact same signature
+          const sig = `${amountSatang}|${category}|${detail}`;
+          const nowTs = Date.now();
+          if (sig === State.lastTxSignature && (nowTs - State.lastTxTime) < 5000) {
+            UI.toast('ป้องกันธุรกรรมซ้ำ: รายการเดียวกันเพิ่งถูกบันทึกไปเมื่อครู่', true);
+            return;
+          }
+
+          this.isSubmitting = true;
+          try {
+            const b = getBangkokNowParts();
+            const tx = {
+              id: generateTxId(),
+              date: b.dateStr,
+              time: b.timeStr,
+              amountSatang,
+              category,
+              detail,
+              note,
+              createdAt: b.now.toISOString(),
+              updatedAt: b.now.toISOString(),
+              status: 'ACTIVE'
+            };
+
+            await DB.put('savings_transactions', tx);
+            await DB.put('audit_logs', {
+              id: `LOG-${Date.now()}`,
+              action: 'CREATE_TX',
+              txId: tx.id,
+              timestamp: b.now.toISOString(),
+              detail: `Saved ${formatTHB(tx.amountSatang)} THB`
+            });
+
+            State.transactions.unshift(tx);
+            State.lastTxSignature = sig;
+            State.lastTxTime = nowTs;
+            this.clear();
+
+            await Notifications.pushOnce(`TX_${tx.id}`, 'MEDIUM', `บันทึกเงินออมสำเร็จ ${formatTHB(tx.amountSatang)} บาท (${tx.id})`);
+            App.refreshAll();
+            UI.toast(`บันทึกเงินออม ${formatTHB(tx.amountSatang)} บาท สำเร็จ`);
+            HistoryUI.showReceipt(tx.id);
+          } catch (err) {
+            UI.toast('เกิดข้อผิดพลาดในการบันทึกฐานข้อมูล IndexedDB', true);
+          } finally {
+            this.isSubmitting = false;
+          }
+        }
+      };
+
+      /* =====================================================================
+         UI RENDERERS
+         ===================================================================== */
+      const UI = {
+        toastTimer: null,
+        toast(msg, isError = false) {
+          const el = document.getElementById('toast');
+          el.textContent = msg;
+          el.className = isError ? 'toast show error' : 'toast show';
+          clearTimeout(this.toastTimer);
+          this.toastTimer = setTimeout(() => { el.className = 'toast'; }, 3500);
+        },
+        openModal(title, html) {
+          document.getElementById('modalTitle').textContent = title;
+          document.getElementById('modalBody').innerHTML = html;
+          document.getElementById('modalBackdrop').className = 'modal-backdrop open';
+        },
+        closeModal() {
+          document.getElementById('modalBackdrop').className = 'modal-backdrop';
+        }
+      };
+
+      const DashboardUI = {
+        render() {
+          const totalSatang = Engine.getTotalSavedSatang();
+          const percent = Math.min((totalSatang / GOAL_SATANG) * 100, 100);
+          const completedDays = Engine.getCompletedLadderDays();
+          const todayTarget = LadderEngine.getTodayTargetSatang(completedDays);
+          const todaySaved = Engine.getTodaySavedSatang();
+          const exp = Engine.getExp();
+          const rank = Engine.getRank(exp);
+          const daysCount = Engine.getUniqueSavingDays();
+
+          document.getElementById('dashTotalSaved').textContent = `${formatTHB(totalSatang)} THB`;
+          document.getElementById('dashPercent').textContent = `${percent.toFixed(2)}%`;
+          document.getElementById('dashProgressBar').style.width = `${percent}%`;
+          document.getElementById('dashTodayTarget').textContent = `${formatTHB(todayTarget)} THB`;
+          document.getElementById('dashTodaySavedText').textContent = `ออมวันนี้แล้ว: ${formatTHB(todaySaved)} THB`;
+          document.getElementById('dashRank').textContent = rank.name;
+          document.getElementById('dashExp').textContent = `${exp.toLocaleString()} EXP`;
+          document.getElementById('dashDaysCount').textContent = `${daysCount} วัน`;
+
+          // Static SVG Line Chart
+          const active = Engine.getActiveTx().slice(0, 14).reverse();
+          const chartEl = document.getElementById('dashChart');
+          if (active.length === 0) {
+            chartEl.innerHTML = '<div style="height:100%; display:flex; align-items:center; justify-content:center; color:var(--text-muted); font-size:13px;">ยังไม่มีข้อมูลธุรกรรม กรุณาบันทึกเงินออมที่หน้า Saving POS</div>';
+          } else {
+            let run = 0;
+            const pts = active.map(t => { run += t.amountSatang; return run; });
+            const maxVal = Math.max(...pts, 100);
+            const w = 520, h = 160, pad = 16;
+            const coords = pts.map((v, i) => {
+              const x = pad + (pts.length === 1 ? (w - pad * 2) / 2 : (i / (pts.length - 1)) * (w - pad * 2));
+              const y = h - pad - (v / maxVal) * (h - pad * 2);
+              return `${x.toFixed(1)},${y.toFixed(1)}`;
+            }).join(' ');
+            chartEl.innerHTML = `<svg viewBox="0 0 ${w} ${h}" width="100%" height="100%" preserveAspectRatio="none">
+              <polyline fill="none" stroke="var(--accent)" stroke-width="2.5" points="${coords}"/>
+              ${pts.map((v, i) => {
+                const x = pad + (pts.length === 1 ? (w - pad * 2) / 2 : (i / (pts.length - 1)) * (w - pad * 2));
+                const y = h - pad - (v / maxVal) * (h - pad * 2);
+                return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.5" fill="var(--accent)"/>`;
+              }).join('')}
+            </svg>`;
+          }
+
+          // AI Daily Insight
+          const remainingSatang = Math.max(GOAL_SATANG - totalSatang, 0);
+          document.getElementById('dashAiBox').innerHTML = `
+            <p><strong>สรุปสถานะปัจจุบัน:</strong> คุณสะสมเงินจริงแล้ว ${formatTHB(totalSatang)} บาท (${percent.toFixed(2)}% ของเป้าหมาย 1,000,000 บาท)</p>
+            <p style="margin-top:6px;"><strong>คำแนะนำประจำวัน:</strong> เป้าหมายขั้นบันไดถัดไปของคุณคือ ${formatTHB(todayTarget)} บาท คงเหลือยอดรวมอีก ${formatTHB(remainingSatang)} บาท</p>
+          `;
+
+          // Mission snapshot
+          const m = Engine.getMissions()[0];
+          document.getElementById('dashMissionBox').innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong>${m.title}</strong>
+              <span class="badge ${m.progress >= m.target ? 'success' : ''}">${m.progress >= m.target ? 'COMPLETED' : `${m.progress}/${m.target}`}</span>
+            </div>
+            <div class="stat-sub">${m.desc}</div>
+            <div class="progress-track"><div class="progress-fill" style="width:${Math.min(100, (m.progress / m.target) * 100)}%"></div></div>
+          `;
+
+          // System status box
+          document.getElementById('dashSystemBox').innerHTML = `
+            <div>ฐานข้อมูลหลัก: <strong>IndexedDB (Offline-First)</strong></div>
+            <div>การเชื่อมต่อภายนอก: <strong>Disabled (0 External API)</strong></div>
+            <div>ธุรกรรมทั้งหมด: <strong>${State.transactions.length} รายการ</strong></div>
+            <div>จำนวนวันที่ออมสำเร็จ: <strong>${daysCount} วัน</strong></div>
+          `;
+        }
+      };
+
+      const LadderUI = {
+        render() {
+          const filter = document.getElementById('ladderLevelFilter').value;
+          const totalSaved = Engine.getTotalSavedSatang();
+          const completedDays = Engine.getCompletedLadderDays();
+          const remaining = Math.max(GOAL_SATANG - totalSaved, 0);
+          const daysLeft = Math.max(TOTAL_DAYS - completedDays, 1);
+
+          document.getElementById('ladderTotalCheck').textContent = formatTHB(LadderEngine.getTotalTargetSatang());
+          document.getElementById('ladderRemaining').textContent = formatTHB(remaining);
+          document.getElementById('ladderAvgRemaining').textContent = `เฉลี่ยวันละ ${formatTHB(Math.ceil(remaining / daysLeft))} THB`;
+          document.getElementById('ladderCompletedDays').textContent = `${completedDays} / ${TOTAL_DAYS}`;
+
+          const rows = LadderEngine.plan.filter(r => filter === 'ALL' || r.level === filter);
+          document.getElementById('ladderTableBody').innerHTML = rows.map(r => {
+            let statusBadge = '<span class="badge">LOCKED</span>';
+            if (totalSaved >= r.cumulativeSatang) statusBadge = '<span class="badge success">COMPLETED</span>';
+            else if (r.day === completedDays + 1) statusBadge = '<span class="badge warning">IN PROGRESS</span>';
+            return `<tr>
+              <td>Day ${r.day}</td>
+              <td>${r.level}</td>
+              <td>${formatTHB(r.targetSatang)} THB</td>
+              <td>${formatTHB(r.cumulativeSatang)} THB</td>
+              <td>${statusBadge}</td>
+            </tr>`;
+          }).join('');
+        }
+      };
+
+      const MissionUI = {
+        render() {
+          const missions = Engine.getMissions();
+          document.getElementById('missionGrid').innerHTML = missions.map(m => {
+            const pct = Math.min(100, (m.progress / m.target) * 100);
+            const done = m.progress >= m.target;
+            return `<div class="card">
+              <div class="card-header">
+                <div class="card-title">${m.title}</div>
+                <span class="badge ${done ? 'success' : ''}">${done ? 'COMPLETED' : `${m.exp} EXP`}</span>
+              </div>
+              <p class="stat-sub" style="margin:0 0 8px 0;">${m.desc}</p>
+              <div style="font-size:12px; font-weight:600;">${m.progress.toLocaleString()} / ${m.target.toLocaleString()}</div>
+              <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+            </div>`;
+          }).join('');
+        }
+      };
+
+      const RankUI = {
+        render() {
+          const exp = Engine.getExp();
+          const current = Engine.getRank(exp);
+          document.getElementById('rankCurrentName').textContent = current.name;
+          document.getElementById('rankCurrentExp').textContent = `${exp.toLocaleString()} EXP`;
+          document.getElementById('rankListGrid').innerHTML = RANKS.map(r => {
+            const unlocked = exp >= r.minExp;
+            return `<div class="card">
+              <div class="card-header">
+                <div class="card-title">${r.name}</div>
+                <span class="badge ${unlocked ? 'success' : ''}">${unlocked ? 'UNLOCKED' : `${r.minExp.toLocaleString()} EXP`}</span>
+              </div>
+              <p class="stat-sub" style="margin:0;">${r.req}</p>
+            </div>`;
+          }).join('');
+        }
+      };
+
+      const AIUI = {
+        render() {
+          const total = Engine.getTotalSavedSatang();
+          const days = Engine.getUniqueSavingDays();
+          const completed = Engine.getCompletedLadderDays();
+          const todayTarget = LadderEngine.getTodayTargetSatang(completed);
+          const avg = days > 0 ? Math.round(total / days) : 0;
+          const remaining = Math.max(GOAL_SATANG - total, 0);
+
+          const cards = [
+            { title: 'คำทักทายและสถานะระบบ', body: `ยินดีต้อนรับสู่ AUTOMATIC SAVINGS MILLIONAIRE ระบบพร้อมทำงานแบบ Local-First และข้อมูลทั้งหมดถูกเก็บในอุปกรณ์ของคุณ` },
+            { title: 'วิเคราะห์ยอดเงินออมจริง', body: `ยอดออมสะสมจริงของคุณคือ ${formatTHB(total)} บาท จากเป้าหมาย 1,000,000.00 บาท คงเหลือ ${formatTHB(remaining)} บาท` },
+            { title: 'คำแนะนำเป้าหมายรายวัน', body: `เป้าหมายขั้นบันไดถัดไป (Day ${Math.min(completed + 1, 365)}) คือ ${formatTHB(todayTarget)} บาท สามารถกดปุ่ม "ตามเป้าวันนี้" ในหน้า Saving POS ได้ทันที` },
+            { title: 'วิเคราะห์ความสม่ำเสมอ', body: `คุณบันทึกเงินออมไปแล้ว ${days} วัน มียอดออมเฉลี่ย ${formatTHB(avg)} บาทต่อวัน` }
+          ];
+          document.getElementById('aiInsightsGrid').innerHTML = cards.map(c => `
+            <div class="card">
+              <div class="card-header"><div class="card-title">${c.title}</div></div>
+              <p style="font-size:13px; color:var(--text-secondary); line-height:1.6;">${c.body}</p>
+            </div>
+          `).join('');
+        }
+      };
+
+      const Reports = {
+        async generateCurrent(notify = false) {
+          const b = getBangkokNowParts();
+          const monthTx = Engine.getActiveTx().filter(t => t.date.startsWith(b.monthKey));
+          const totalSatang = monthTx.reduce((s, t) => s + t.amountSatang, 0);
+          const uniqueDays = new Set(monthTx.map(t => t.date)).size;
+          const avgSatang = uniqueDays > 0 ? Math.round(totalSatang / uniqueDays) : 0;
+          const exp = Engine.getExp();
+          const rank = Engine.getRank(exp);
+          const report = {
+            id: b.monthKey,
+            totalSatang,
+            avgSatang,
+            savingDays: uniqueDays,
+            rankName: rank.name,
+            exp,
+            updatedAt: b.now.toISOString()
+          };
+          await DB.put('monthly_reports', report);
+          const idx = State.reports.findIndex(r => r.id === report.id);
+          if (idx >= 0) State.reports[idx] = report;
+          else State.reports.unshift(report);
+          this.render();
+          if (notify) UI.toast(`อัปเดตรายงานเดือน ${b.monthKey} สำเร็จ`);
+        },
+        render() {
+          const b = getBangkokNowParts();
+          const cur = State.reports.find(r => r.id === b.monthKey) || { totalSatang: 0, avgSatang: 0, savingDays: 0, rankName: 'STARTER SAVER', exp: 0 };
+          document.getElementById('reportSummaryGrid').innerHTML = `
+            <div class="card"><div class="stat-label">ยอดออมเดือน ${b.monthKey}</div><div class="stat-value accent">${formatTHB(cur.totalSatang)}</div></div>
+            <div class="card"><div class="stat-label">เฉลี่ยต่อวันออม</div><div class="stat-value">${formatTHB(cur.avgSatang)}</div></div>
+            <div class="card"><div class="stat-label">จำนวนวันที่ออม</div><div class="stat-value">${cur.savingDays} วัน</div></div>
+            <div class="card"><div class="stat-label">Rank / EXP</div><div class="stat-value" style="font-size:18px;">${cur.rankName}</div><div class="stat-sub">${cur.exp} EXP</div></div>
+          `;
+          document.getElementById('reportHistoryBody').innerHTML = State.reports.length === 0
+            ? '<tr><td colspan="6" style="text-align:center; color:var(--text-muted);">ยังไม่มีประวัติรายงาน</td></tr>'
+            : State.reports.map(r => `<tr>
+                <td>${r.id}</td>
+                <td>${formatTHB(r.totalSatang)} THB</td>
+                <td>${formatTHB(r.avgSatang)} THB</td>
+                <td>${r.savingDays} วัน</td>
+                <td>${r.rankName}</td>
+                <td>${r.exp}</td>
+              </tr>`).join('');
+        }
+      };
+
+      const HistoryUI = {
+        render() {
+          const q = (document.getElementById('historySearch').value || '').toLowerCase();
+          const filter = document.getElementById('historyStatusFilter').value;
+          const rows = State.transactions.filter(t => {
+            if (filter !== 'ALL' && t.status !== filter) return false;
+            if (!q) return true;
+            return (`${t.id} ${t.detail} ${t.category}`).toLowerCase().includes(q);
+          });
+          document.getElementById('historyTableBody').innerHTML = rows.length === 0
+            ? '<tr><td colspan="6" style="text-align:center; color:var(--text-muted);">ไม่พบรายการธุรกรรม</td></tr>'
+            : rows.map(t => `<tr>
+                <td style="font-family:monospace; font-size:12px;">${t.id}</td>
+                <td>${t.date} ${t.time}</td>
+                <td style="font-weight:600; color:var(--accent);">${formatTHB(t.amountSatang)}</td>
+                <td>${t.category}</td>
+                <td><span class="badge ${t.status === 'ACTIVE' ? 'success' : 'danger'}">${t.status}</span></td>
+                <td style="display:flex; gap:6px;">
+                  <button type="button" class="btn btn-sm" onclick="HistoryUI.showReceipt('${t.id}')">ใบเสร็จ</button>
+                  ${t.status === 'ACTIVE' ? `<button type="button" class="btn btn-sm btn-danger" onclick="HistoryUI.cancelTx('${t.id}')">ยกเลิก</button>` : ''}
+                </td>
+              </tr>`).join('');
+        },
+        showReceipt(id) {
+          const tx = State.transactions.find(t => t.id === id);
+          if (!tx) return;
+          const html = `
+            <div class="receipt-row"><span>Transaction ID</span><strong style="font-family:monospace;">${tx.id}</strong></div>
+            <div class="receipt-row"><span>วันที่ / เวลา</span><span>${tx.date} ${tx.time}</span></div>
+            <div class="receipt-row"><span>หมวดหมู่</span><span>${tx.category}</span></div>
+            <div class="receipt-row"><span>รายละเอียด</span><span>${tx.detail}</span></div>
+            <div class="receipt-row"><span>สถานะ</span><span class="badge ${tx.status === 'ACTIVE' ? 'success' : 'danger'}">${tx.status}</span></div>
+            <div class="receipt-row" style="font-size:16px; border-bottom:none; padding-top:12px;">
+              <strong>ยอดเงินออม</strong>
+              <strong style="color:var(--accent);">${formatTHB(tx.amountSatang)} THB</strong>
+            </div>
+          `;
+          UI.openModal('Digital Receipt', html);
+        },
+        async cancelTx(id) {
+          const tx = State.transactions.find(t => t.id === id);
+          if (!tx || tx.status !== 'ACTIVE') return;
+          tx.status = 'CANCELLED';
+          tx.updatedAt = new Date().toISOString();
+          await DB.put('savings_transactions', tx);
+          await DB.put('audit_logs', {
+            id: `LOG-${Date.now()}`,
+            action: 'CANCEL_TX',
+            txId: tx.id,
+            timestamp: tx.updatedAt,
+            detail: `Cancelled ${formatTHB(tx.amountSatang)} THB`
+          });
+          App.refreshAll();
+          UI.toast(`ยกเลิกรายการ ${tx.id} พร้อมบันทึก Audit Log แล้ว`);
+        }
+      };
+
+      const Backup = {
+        download(filename, content, mime) {
+          const blob = new Blob([content], { type: mime });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = filename;
+          a.click();
+          URL.revokeObjectURL(url);
+        },
+        exportJSON() {
+          const payload = {
+            exportedAt: new Date().toISOString(),
+            transactions: State.transactions,
+            reports: State.reports,
+            notifications: State.notifications,
+            settings: State.settings
+          };
+          this.download(`ASM_Backup_${getBangkokNowParts().dateStr}.json`, JSON.stringify(payload, null, 2), 'application/json');
+          UI.toast('ดาวน์โหลดไฟล์ JSON Backup สำเร็จ');
+        },
+        exportCSV() {
+          const header = 'TransactionID,Date,Time,AmountTHB,Category,Detail,Status\n';
+          const rows = State.transactions.map(t => `"${t.id}","${t.date}","${t.time}","${(t.amountSatang / 100).toFixed(2)}","${t.category}","${(t.detail || '').replace(/"/g, '""')}","${t.status}"`).join('\n');
+          this.download(`ASM_History_${getBangkokNowParts().dateStr}.csv`, '\uFEFF' + header + rows, 'text/csv;charset=utf-8;');
+          UI.toast('ดาวน์โหลดไฟล์ CSV สำเร็จ');
+        },
+        async importJSON(input) {
+          const file = input.files && input.files[0];
           if (!file) return;
           try {
-            const parsed = JSON.parse(await file.text());
-            if (!parsed || !parsed.data) throw new Error("Invalid backup structure");
-            for (const store of STORES) {
-              const items = parsed.data[store];
-              if (Array.isArray(items)) {
-                const tx = db.transaction(store, "readwrite");
-                items.forEach(item => tx.objectStore(store).put(item));
-                await new Promise((res, rej) => { tx.oncomplete = res; tx.onerror = rej; });
-              }
+            const text = await file.text();
+            const data = JSON.parse(text);
+            if (!Array.isArray(data.transactions)) throw new Error('Invalid backup format');
+            for (const tx of data.transactions) await DB.put('savings_transactions', tx);
+            if (Array.isArray(data.reports)) {
+              for (const r of data.reports) await DB.put('monthly_reports', r);
             }
-            showToast("Backup restored successfully.");
-            await applyThemeAndSeasonal();
-            await renderAll();
+            State.transactions = (await DB.getAll('savings_transactions')).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+            State.reports = await DB.getAll('monthly_reports');
+            App.refreshAll();
+            UI.toast('กู้คืนข้อมูลจาก JSON Backup สำเร็จ');
           } catch (err) {
-            showToast("Failed to restore invalid backup file.", "error");
+            UI.toast('ไฟล์ Backup ไม่ถูกต้องหรือเสียหาย', true);
+          } finally {
+            input.value = '';
           }
-          e.target.value = "";
-        });
-
-        document.getElementById("integrityCheckBtn").addEventListener("click", async () => {
-          const plan = await dbGetAll("savings_plans");
-          const sum = plan.reduce((s, p) => s + p.targetSatang, 0);
-          const ok = plan.length === 365 && sum === TARGET_TOTAL_SATANG;
-          document.getElementById("integrityResult").textContent = ok
-            ? "Integrity OK: 365 days verified, total equals exactly 1,000,000.00 THB."
-            : "Integrity Warning: Ladder plan requires repair.";
-        });
-
-        // Modals
-        document.getElementById("notifOpenBtn").addEventListener("click", () => {
-          document.getElementById("notifModal").classList.add("open");
-        });
-        document.getElementById("notifCloseBtn").addEventListener("click", () => {
-          document.getElementById("notifModal").classList.remove("open");
-        });
-        document.getElementById("notifMarkAllReadBtn").addEventListener("click", async () => {
-          const items = await dbGetAll("notifications");
-          for (const n of items) {
-            n.read = true;
-            await dbPut("notifications", n);
-          }
-          await renderNotifications();
-        });
-
-        document.getElementById("closeEditTxBtn").addEventListener("click", () => {
-          document.getElementById("editTxModal").classList.remove("open");
-        });
-        document.getElementById("saveEditTxBtn").addEventListener("click", async () => {
-          const id = document.getElementById("editTxId").value;
-          const amt = parseFloat(document.getElementById("editTxAmount").value);
-          if (!isFinite(amt) || amt <= 0) {
-            showToast("Invalid amount.", "error");
-            return;
-          }
-          const tx = await dbGet("savings_transactions", id);
-          if (!tx) return;
-          tx.editHistory = tx.editHistory || [];
-          tx.editHistory.push({ prevAmountSatang: tx.amountSatang, editedAt: new Date().toISOString() });
-          tx.amountSatang = Math.round(amt * 100);
-          tx.category = document.getElementById("editTxCategory").value;
-          tx.detail = document.getElementById("editTxDetail").value.trim();
-          tx.note = document.getElementById("editTxNote").value.trim();
-          tx.updatedAt = new Date().toISOString();
-          await dbPut("savings_transactions", tx);
-          await addAuditLog("EDIT_TRANSACTION", `Edited ${id}`);
-          document.getElementById("editTxModal").classList.remove("open");
-          showToast("Transaction updated.");
-          await renderAll();
-        });
-      }
-
-      /* ===================================================================
-         APPLICATION BOOTSTRAP
-         =================================================================== */
-      window.addEventListener("DOMContentLoaded", async () => {
-        try {
-          await openDatabase();
-          await ensureLadderPlan();
-          await applyThemeAndSeasonal();
-          bindEvents();
-          await renderAll();
-        } catch (err) {
-          showToast("Failed to initialize local database.", "error");
         }
-      });
+      };
 
-      document.addEventListener("visibilitychange", () => {
-        if (!document.hidden && db) renderAll();
-      });
+      const Settings = {
+        renderThemes() {
+          document.getElementById('themeSelector').innerHTML = THEMES.map(t => `
+            <button type="button" class="theme-card ${State.settings.theme === t.id ? 'active' : ''}" onclick="Settings.setTheme('${t.id}')">
+              <div class="theme-dot" style="background:${t.color};"></div>
+              <div style="font-size:11px; font-weight:700;">${t.name}</div>
+            </button>
+          `).join('');
+        },
+        async setTheme(themeId) {
+          State.settings.theme = themeId;
+          document.body.setAttribute('data-theme', themeId);
+          await DB.put('app_settings', { id: 'main', ...State.settings });
+          this.renderThemes();
+          UI.toast(`เปลี่ยนธีมเป็น ${themeId.toUpperCase()} แล้ว`);
+        },
+        applySeasonal() {
+          const mode = State.settings.seasonalMode || 'auto';
+          const month = getBangkokNowParts().month;
+          let resolved = mode;
+          if (mode === 'auto') {
+            if (month === 12) resolved = 'christmas';
+            else if (month === 1 || month === 2) resolved = 'winter';
+            else resolved = 'none';
+          }
+          document.body.setAttribute('data-seasonal', resolved);
+          document.getElementById('seasonalModeSelect').value = mode;
+        },
+        async setSeasonalMode(mode) {
+          State.settings.seasonalMode = mode;
+          await DB.put('app_settings', { id: 'main', ...State.settings });
+          this.applySeasonal();
+          UI.toast('อัปเดตการตั้งค่าธีมตามฤดูกาลเรียบร้อย');
+        }
+      };
+
+      /* =====================================================================
+         MAIN APP CONTROLLER
+         ===================================================================== */
+      const App = {
+        renderNav() {
+          document.getElementById('sidebarNav').innerHTML = NAV_ITEMS.map(item => `
+            <button type="button" class="nav-btn ${State.activePage === item.id ? 'active' : ''}" onclick="App.navigate('${item.id}')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${item.icon}</svg>
+              <span>${item.label}</span>
+            </button>
+          `).join('');
+
+          const mobileItems = NAV_ITEMS.slice(0, 4).concat([NAV_ITEMS[8]]);
+          document.getElementById('bottomNav').innerHTML = mobileItems.map(item => `
+            <button type="button" class="bottom-nav-btn ${State.activePage === item.id ? 'active' : ''}" onclick="App.navigate('${item.id}')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${item.icon}</svg>
+              <span>${item.label.split(' ')[0]}</span>
+            </button>
+          `).join('');
+        },
+        navigate(pageId) {
+          State.activePage = pageId;
+          document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+          const target = document.getElementById(`page-${pageId}`);
+          if (target) target.classList.add('active');
+          const meta = NAV_ITEMS.find(i => i.id === pageId);
+          if (meta) {
+            document.getElementById('pageTitle').textContent = meta.label;
+            document.getElementById('pageSubtitle').textContent = meta.sub;
+          }
+          this.renderNav();
+          this.refreshAll();
+          window.scrollTo(0, 0);
+        },
+        refreshAll() {
+          DashboardUI.render();
+          LadderUI.render();
+          MissionUI.render();
+          RankUI.render();
+          AIUI.render();
+          Reports.render();
+          HistoryUI.render();
+          Settings.renderThemes();
+          Notifications.updateBadge();
+        },
+        runIntegrityCheck(notify = false) {
+          const ladderTotal = LadderEngine.getTotalTargetSatang();
+          const ok = (ladderTotal === GOAL_SATANG) && Boolean(DB.instance);
+          const text = ok
+            ? `PASS: IndexedDB Active | Ladder Sum = ${formatTHB(ladderTotal)} THB (Exact 1,000,000.00 THB)`
+            : 'WARNING: Detected inconsistency';
+          document.getElementById('integrityResultText').textContent = text;
+          document.getElementById('dashIntegrityBadge').textContent = ok ? 'VERIFIED' : 'CHECK';
+          if (notify) UI.toast(text, !ok);
+        },
+        async init() {
+          LadderEngine.init();
+          try {
+            await DB.open();
+            const savedSettings = await DB.get('app_settings', 'main');
+            if (savedSettings) State.settings = { theme: savedSettings.theme || 'midnight-aurora', seasonalMode: savedSettings.seasonalMode || 'auto' };
+            State.transactions = (await DB.getAll('savings_transactions')).sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+            State.notifications = (await DB.getAll('notifications')).reverse();
+            State.reports = (await DB.getAll('monthly_reports')).sort((a, b) => b.id.localeCompare(a.id));
+          } catch (err) {
+            document.getElementById('dbStatusText').textContent = 'IndexedDB Error';
+            UI.toast('ไม่สามารถเปิดฐานข้อมูล IndexedDB ได้', true);
+          }
+
+          document.body.setAttribute('data-theme', State.settings.theme);
+          Settings.applySeasonal();
+          this.renderNav();
+          SystemSchedule.evaluate();
+          await Reports.generateCurrent(false);
+          this.runIntegrityCheck(false);
+          this.refreshAll();
+
+          document.getElementById('btnOpenNotifications').addEventListener('click', () => Notifications.openCenter());
+          setInterval(() => SystemSchedule.evaluate(), 30000);
+        }
+      };
+
+      /* EXPOSE TO GLOBAL FOR INLINE HANDLERS */
+      window.App = App;
+      window.POS = POS;
+      window.LadderUI = LadderUI;
+      window.HistoryUI = HistoryUI;
+      window.Reports = Reports;
+      window.Backup = Backup;
+      window.Settings = Settings;
+      window.UI = UI;
+
+      window.addEventListener('load', () => { App.init(); });
     })();
   </script>
 </body>
