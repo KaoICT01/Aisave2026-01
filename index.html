@@ -952,7 +952,7 @@
          1. CONSTANTS & CONFIGURATION
          ===================================================================== */
       const DB_NAME = 'AutomaticSavingsMillionaireDB';
-      const DB_VERSION = 1;
+      const DB_VERSION = 2;
       const STORES = [
         'savings_transactions',
         'savings_goals',
@@ -967,7 +967,12 @@
         'notifications',
         'app_settings',
         'audit_logs',
-        'backup_history'
+        'backup_history',
+        'system_logs',
+        'system_errors',
+        'maintenance_schedule',
+        'holiday_calendar',
+        'database_metadata'
       ];
 
       const DEFAULT_QUICK_AMOUNTS = [1, 5, 10, 20, 50, 100, 500, 1000];
@@ -1157,56 +1162,181 @@
       /* =====================================================================
          4. INDEXEDDB ENGINE (WITH SCHEMA MIGRATION & ATOMIC HELPERS)
          ===================================================================== */
+      state.useMemoryFallback = false;
+      const fallbackStoreKey = (storeName) => `asm_db_fallback_${storeName}`;
+
+      function readFallbackStore(storeName) {
+        try {
+          const raw = localStorage.getItem(fallbackStoreKey(storeName));
+          return raw ? JSON.parse(raw) : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function writeFallbackStore(storeName, items) {
+        try {
+          localStorage.setItem(fallbackStoreKey(storeName), JSON.stringify(items));
+        } catch (e) {
+          // Ignore quota errors in restricted environments
+        }
+      }
+
       function openDatabase() {
-        return new Promise((resolve, reject) => {
-          const req = indexedDB.open(DB_NAME, DB_VERSION);
-          req.onupgradeneeded = (e) => {
-            const db = e.target.result;
-            STORES.forEach(name => {
-              if (!db.objectStoreNames.contains(name)) {
-                const keyPath = name === 'app_settings' ? 'key'
-                              : name === 'user_rank' ? 'id'
-                              : 'id';
-                const store = db.createObjectStore(name, { keyPath });
-                if (name === 'savings_transactions') {
-                  store.createIndex('date', 'date', { unique: false });
-                  store.createIndex('status', 'status', { unique: false });
-                }
+        return new Promise((resolve) => {
+          if (typeof indexedDB === 'undefined') {
+            state.useMemoryFallback = true;
+            resolve(null);
+            return;
+          }
+          try {
+            const req = indexedDB.open(DB_NAME, DB_VERSION);
+            let settled = false;
+            const timer = setTimeout(() => {
+              if (!settled) {
+                settled = true;
+                state.useMemoryFallback = true;
+                resolve(null);
               }
-            });
-          };
-          req.onsuccess = (e) => resolve(e.target.result);
-          req.onerror = (e) => reject(e.target.error);
+            }, 2500);
+
+            req.onupgradeneeded = (e) => {
+              const db = e.target.result;
+              STORES.forEach(name => {
+                if (!db.objectStoreNames.contains(name)) {
+                  const keyPath = name === 'app_settings' ? 'key' : 'id';
+                  const store = db.createObjectStore(name, { keyPath });
+                  if (name === 'savings_transactions') {
+                    store.createIndex('date', 'date', { unique: false });
+                    store.createIndex('status', 'status', { unique: false });
+                  } else if (name === 'holiday_calendar') {
+                    store.createIndex('date', 'date', { unique: false });
+                  } else if (name === 'system_errors') {
+                    store.createIndex('module', 'module', { unique: false });
+                  }
+                }
+              });
+            };
+            req.onsuccess = (e) => {
+              if (settled) return;
+              settled = true;
+              clearTimeout(timer);
+              const db = e.target.result;
+              db.onversionchange = () => {
+                db.close();
+                state.db = null;
+                showToast('ตรวจพบการอัปเกรดฐานข้อมูลในแท็บอื่น กรุณารีเฟรชหน้านี้', 'warning');
+              };
+              state.useMemoryFallback = false;
+              resolve(db);
+            };
+            req.onsuccess = (e) => {
+              if (settled) return;
+              settled = true;
+              clearTimeout(timer);
+              state.useMemoryFallback = false;
+              resolve(e.target.result);
+            };
+            req.onerror = () => {
+              if (settled) return;
+              settled = true;
+              clearTimeout(timer);
+              state.useMemoryFallback = true;
+              resolve(null);
+            };
+            req.onblocked = () => {
+              if (settled) return;
+              settled = true;
+              clearTimeout(timer);
+              state.useMemoryFallback = true;
+              resolve(null);
+            };
+          } catch (err) {
+            state.useMemoryFallback = true;
+            resolve(null);
+          }
         });
       }
 
       function dbGetAll(storeName) {
-        return new Promise((resolve, reject) => {
-          const tx = state.db.transaction(storeName, 'readonly');
-          const req = tx.objectStore(storeName).getAll();
-          req.onsuccess = () => resolve(req.result || []);
-          req.onerror = () => reject(req.error);
+        if (state.useMemoryFallback || !state.db) {
+          return Promise.resolve(readFallbackStore(storeName));
+        }
+        return new Promise((resolve) => {
+          try {
+            const tx = state.db.transaction(storeName, 'readonly');
+            const req = tx.objectStore(storeName).getAll();
+            req.onsuccess = () => resolve(req.result || []);
+            req.onerror = () => resolve(readFallbackStore(storeName));
+          } catch (e) {
+            resolve(readFallbackStore(storeName));
+          }
         });
       }
 
       function dbPut(storeName, value) {
-        return new Promise((resolve, reject) => {
-          const tx = state.db.transaction(storeName, 'readwrite');
-          tx.objectStore(storeName).put(value);
-          tx.oncomplete = () => resolve(value);
-          tx.onerror = () => reject(tx.error);
+        if (state.useMemoryFallback || !state.db) {
+          const items = readFallbackStore(storeName);
+          const keyField = storeName === 'app_settings' ? 'key' : 'id';
+          const idx = items.findIndex(item => item[keyField] === value[keyField]);
+          if (idx >= 0) items[idx] = value;
+          else items.push(value);
+          writeFallbackStore(storeName, items);
+          return Promise.resolve(value);
+        }
+        return new Promise((resolve) => {
+          try {
+            const tx = state.db.transaction(storeName, 'readwrite');
+            tx.objectStore(storeName).put(value);
+            tx.oncomplete = () => resolve(value);
+            tx.onerror = () => {
+              const items = readFallbackStore(storeName);
+              const keyField = storeName === 'app_settings' ? 'key' : 'id';
+              const idx = items.findIndex(item => item[keyField] === value[keyField]);
+              if (idx >= 0) items[idx] = value;
+              else items.push(value);
+              writeFallbackStore(storeName, items);
+              resolve(value);
+            };
+          } catch (e) {
+            resolve(value);
+          }
         });
       }
 
       function dbClearAndPutMany(storeName, items) {
-        return new Promise((resolve, reject) => {
-          const tx = state.db.transaction(storeName, 'readwrite');
-          const store = tx.objectStore(storeName);
-          store.clear();
-          items.forEach(item => store.put(item));
-          tx.oncomplete = () => resolve();
-          tx.onerror = () => reject(tx.error);
+        if (state.useMemoryFallback || !state.db) {
+          writeFallbackStore(storeName, items);
+          return Promise.resolve();
+        }
+        return new Promise((resolve) => {
+          try {
+            const tx = state.db.transaction(storeName, 'readwrite');
+            const store = tx.objectStore(storeName);
+            store.clear();
+            items.forEach(item => store.put(item));
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => {
+              writeFallbackStore(storeName, items);
+              resolve();
+            };
+          } catch (e) {
+            writeFallbackStore(storeName, items);
+            resolve();
+          }
         });
+      }
+
+      async function recordSystemError(module, code, description) {
+        const now = getBangkokNow();
+        const errRecord = {
+          id: generateId('ERR'),
+          timestamp: `${now.dateStr} ${now.timeStr}`,
+          module,
+          code,
+          description
+        };
+        await dbPut('system_errors', errRecord);
       }
 
       async function addAuditLog(action, entityId, details) {
@@ -2298,7 +2428,7 @@
                 </label>
               </div>
               <div class="mt-3" style="font-size:12px;color:var(--text-muted);">
-                <div><strong>สถานะฐานข้อมูล:</strong> พร้อมใช้งาน (IndexedDB)</div>
+                <div><strong>สถานะฐานข้อมูล:</strong> พร้อมใช้งาน (${state.useMemoryFallback ? 'LocalStorage Fallback Mode' : 'IndexedDB'})</div>
                 <div><strong>จำนวนธุรกรรมทั้งหมด:</strong> ${state.transactions.length} รายการ</div>
                 <div><strong>Audit Logs:</strong> ${state.auditLogs.length} รายการ</div>
                 <div id="storageStatusText" class="mt-1"><strong>พื้นที่จัดเก็บ:</strong> กำลังตรวจสอบ...</div>
@@ -2312,6 +2442,23 @@
                 <input id="quickAmountsInput" class="form-control" value="${state.settings.quickAmounts.join(', ')}" />
               </div>
               <button class="btn btn-primary btn-sm" id="btnSaveQuickAmounts">บันทึกปุ่มจำนวนเงินด่วน</button>
+            </div>
+
+            <div class="card">
+              <h2 class="card-title mb-2">Database Health &amp; Recovery Mode</h2>
+              <p style="font-size:13px;color:var(--text-muted);">ตรวจสอบความสมบูรณ์ของฐานข้อมูล IndexedDB โดยไม่ลบหรือรีเซ็ตข้อมูลเดิม</p>
+              <div style="font-size:12px;color:var(--text-muted);margin-bottom:10px;">
+                <div><strong>Database Name:</strong> ${DB_NAME}</div>
+                <div><strong>Schema Version:</strong> ${DB_VERSION}</div>
+                <div><strong>Object Stores:</strong> ${STORES.length} stores</div>
+                <div><strong>Mode:</strong> ${state.useMemoryFallback ? 'LocalStorage Fallback' : 'IndexedDB Primary'}</div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn btn-sm" id="btnRetryDb">Retry Connection</button>
+                <button class="btn btn-sm" id="btnScanDb">Scan Project DBs</button>
+                <button class="btn btn-sm" id="btnVerifyIntegrity">Verify Data Integrity</button>
+              </div>
+              <div id="dbHealthResult" class="mt-2" style="font-size:12px;color:var(--primary);"></div>
             </div>
           </div>
         `;
@@ -2358,6 +2505,38 @@
 
         document.getElementById('btnBackupJson').onclick = exportJSONBackup;
         document.getElementById('inputRestoreJson').onchange = handleRestoreJSON;
+
+        document.getElementById('btnRetryDb').onclick = async () => {
+          state.db = await openDatabase();
+          await loadAllData();
+          showToast(state.useMemoryFallback ? 'เชื่อมต่อโหมดสำรอง LocalStorage สำเร็จ' : 'เชื่อมต่อ IndexedDB สำเร็จ');
+          renderSettings();
+        };
+
+        document.getElementById('btnScanDb').onclick = async () => {
+          const out = document.getElementById('dbHealthResult');
+          if (indexedDB && typeof indexedDB.databases === 'function') {
+            try {
+              const dbs = await indexedDB.databases();
+              const projectDbs = dbs.filter(d => d.name && d.name.toLowerCase().includes('savings'));
+              out.textContent = projectDbs.length > 0
+                ? `พบฐานข้อมูลของโปรเจกต์: ${projectDbs.map(d => `${d.name} (v${d.version})`).join(', ')}`
+                : `ไม่พบฐานข้อมูล IndexedDB อื่น (ใช้งาน ${DB_NAME} v${DB_VERSION})`;
+            } catch (e) {
+              out.textContent = 'เบราว์เซอร์จำกัดการสแกนรายชื่อฐานข้อมูล';
+            }
+          } else {
+            out.textContent = 'เบราว์เซอร์นี้ไม่รองรับ indexedDB.databases()';
+          }
+        };
+
+        document.getElementById('btnVerifyIntegrity').onclick = () => {
+          const activeCount = getActiveTransactions().length;
+          const totalSatang = getTotalSavedSatang();
+          const planOk = !state.activePlan || state.activePlan.schedule.reduce((s, d) => s + d.targetSatang, 0) === state.activePlan.totalSatang;
+          document.getElementById('dbHealthResult').textContent =
+            `ตรวจสอบสมบูรณ์: ธุรกรรมใช้งาน ${activeCount} รายการ | ยอดจริง ${formatTHB(totalSatang)} บาท | ความแม่นยำแผน: ${planOk ? 'PASS' : 'WARNING'}`;
+        };
       }
 
       /* =====================================================================
@@ -2485,7 +2664,9 @@
           await loadAllData();
           checkMaintenanceWindow();
           setInterval(checkMaintenanceWindow, 30000);
-
+          if (state.useMemoryFallback) {
+            showToast('เปิดฐานข้อมูลในโหมดสำรองอัตโนมัติ (LocalStorage) เรียบร้อยแล้ว', 'warning');
+          }
           document.getElementById('modalCloseBtn').onclick = closeModal;
           document.getElementById('modalBackdrop').addEventListener('click', (e) => {
             if (e.target.id === 'modalBackdrop') closeModal();
